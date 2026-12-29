@@ -50,6 +50,7 @@ provideConfig(<ShoppingAssistantConfig>{
 });
 ```
 
+- **Name:** set it in SAP Commerce, with the property `agenticshoppingassistant.name`, or `agenticshoppingassistant.name.SITE` for one site. The library shows the name that SAP Commerce gives.
 - **Texts:** they are normal Spartacus translations in the chunk `shoppingAssistant`. Give other texts or languages with `I18nConfig`. `assistantTranslations` has the originals.
 - **Colours:** the chat uses the theme of the storefront, for example `--cx-color-primary`.
 - **Addresses:** the OCC endpoints are `shoppingAssistant`, `shoppingAssistantMessages`, `assistantOrders` and `assistantOrder`. Change them with `OccConfig` if you must.
