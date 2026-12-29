@@ -68,6 +68,7 @@ export class AssistantPanelComponent {
     if (!this.assistant.busy() && text.trim()) {
       this.voice.stop();
       this.draft.set('');
+      this.field().nativeElement.value = ''; // after a quick Enter, the page has not seen the text yet and would not clear it
       void this.assistant.send(text);
       this.field().nativeElement.focus();
     }
