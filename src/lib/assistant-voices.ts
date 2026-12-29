@@ -1,0 +1,35 @@
+/**
+ * Browsers do not say whether a voice is female or natural, only its name. These are the female voices of Apple, Microsoft
+ * and Google for the languages of the shop. A name that is missing here is only used if there is nothing better.
+ */
+const FEMALE = new RegExp(
+  '\\b(' +
+    [
+      'Female|Samantha|Ava|Allison|Zoe|Joelle|Noelle|Nicky|Susan|Kate|Serena|Stephanie|Martha|Karen|Catherine|Moira|Tessa', // Apple, English
+      'Anna|Petra|Helena|Audrey|Aurelie|Aurélie|Marie|Amelie|Amélie|Kyoko|Tingting|Ting-Ting|Lili|Lilian|Meijia', // Apple, others
+      'Aria|Jenny|Emma|Michelle|Sonia|Libby|Natasha|Neerja|Zira|Hazel', // Microsoft, English
+      'Katja|Amala|Seraphina|Hedda|Denise|Eloise|Vivienne|Hortense|Julie|Sylvie|Nanami|Haruka|Ayumi|Xiaoxiao|Xiaoyi|Huihui|Yaoyao|HsiaoChen', // Microsoft, others
+    ].join('|') +
+    ')\\b|^Google (US English|Deutsch|français|日本語|普通话|國語)',
+  'i',
+);
+/** Fun voices and old synthetic ones, which nobody wants to listen to in a shop. */
+const ROBOTIC =
+  /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Eddy|Flo|Fred|Good News|Grandma|Grandpa|Jester|Junior|Kathy|Organ|Ralph|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/;
+
+/** The nicest female voice for a language and region, for example de-AT. Undefined: the browser shall choose. */
+export function pickVoice(voices: SpeechSynthesisVoice[], locale: string): SpeechSynthesisVoice | undefined {
+  const wanted = locale.toLowerCase();
+  const rate = (v: SpeechSynthesisVoice) =>
+    (FEMALE.test(v.name) ? 100 : 0) +
+    (tag(v) === wanted ? 50 : 0) +
+    (/natural|neural/i.test(v.name) ? 40 : /premium/i.test(v.name) ? 35 : /enhanced/i.test(v.name) ? 30 : /^Google/.test(v.name) ? 25 : 0);
+  return voices
+    .filter((v) => tag(v).split('-')[0] === wanted.split('-')[0] && !ROBOTIC.test(v.name))
+    .sort((a, b) => rate(b) - rate(a))[0];
+}
+
+/** Android writes en_US. */
+function tag(voice: SpeechSynthesisVoice): string {
+  return voice.lang.replace('_', '-').toLowerCase();
+}

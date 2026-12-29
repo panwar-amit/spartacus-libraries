@@ -1,0 +1,128 @@
+<section class="panel" role="dialog" [attr.aria-label]="assistant.name()">
+  <header>
+    <shopping-assistant-icon />
+    <h2>{{ assistant.name() }}</h2>
+    @if (voice.canRead) {
+      <button
+        type="button"
+        class="round"
+        [attr.aria-pressed]="voice.reads()"
+        [attr.aria-label]="'shoppingAssistant.readAloud' | cxTranslate"
+        [title]="'shoppingAssistant.readAloud' | cxTranslate"
+        (click)="voice.toggleReading()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="full" d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500Z" />
+          @if (voice.reads()) {
+            <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a7.8 7.8 0 0 1 0 11" />
+          } @else {
+            <path d="m16 9.5 5 5m0-5-5 5" />
+          }
+        </svg>
+      </button>
+    }
+    @if (assistant.entries().length) {
+      <button type="button" class="plain" (click)="restart()">{{ 'shoppingAssistant.restart' | cxTranslate }}</button>
+    }
+    <button type="button" class="plain close" [attr.aria-label]="'shoppingAssistant.close' | cxTranslate" (click)="close()">&times;</button>
+  </header>
+
+  <div #log class="log" role="log" tabindex="0" [attr.aria-label]="'shoppingAssistant.log' | cxTranslate" [attr.aria-busy]="assistant.busy()">
+    @if (!assistant.entries().length) {
+      <p class="assistant">{{ 'shoppingAssistant.welcome' | cxTranslate }}</p>
+      <div class="starters">
+        @for (s of starters(); track s) {
+          @let text = 'shoppingAssistant.starters.' + s | cxTranslate;
+          <button type="button" class="starter" (click)="send(text)">{{ text }}</button>
+        }
+      </div>
+    }
+
+    @for (entry of assistant.entries(); track $index) {
+      @switch (entry.kind) {
+        @case ('customer') {
+          <p class="customer">{{ entry.text }}</p>
+        }
+        @case ('assistant') {
+          @if (entry.text.trim()) {
+            <shopping-assistant-text class="assistant" [text]="entry.text" />
+          }
+        }
+        @case ('products') {
+          <div class="products">
+            @for (p of entry.products; track p.sku) {
+              <shopping-assistant-product [product]="p" />
+            }
+          </div>
+        }
+        @case ('done') {
+          <p class="done">
+            <span aria-hidden="true">✓</span>
+            {{ 'shoppingAssistant.done.' + entry.key | cxTranslate: entry.params ?? {} }}
+            @if (entry.route) {
+              <a [routerLink]="{ cxRoute: entry.route } | cxUrl">{{ 'shoppingAssistant.viewCart' | cxTranslate }}</a>
+            }
+          </p>
+        }
+      }
+    }
+
+    @if (assistant.doing(); as doing) {
+      <p class="doing">{{ 'shoppingAssistant.doing.' + doing | cxTranslate }}</p>
+    }
+    @if (assistant.problem() !== undefined) {
+      <p class="problem" role="alert">
+        {{ assistant.problem() || ('shoppingAssistant.problem' | cxTranslate) }}
+        @if (assistant.canRetry()) {
+          <button type="button" class="plain" (click)="assistant.retry()">{{ 'shoppingAssistant.retry' | cxTranslate }}</button>
+        }
+      </p>
+    }
+  </div>
+
+  <form (submit)="$event.preventDefault(); send()">
+    <textarea
+      #field
+      rows="2"
+      maxlength="1000"
+      [attr.aria-label]="'shoppingAssistant.placeholder' | cxTranslate"
+      [placeholder]="'shoppingAssistant.placeholder' | cxTranslate"
+      [value]="draft()"
+      (input)="draft.set(field.value)"
+      (keydown.enter)="enter($event)"
+    ></textarea>
+    @if (voice.canListen) {
+      <button
+        type="button"
+        class="round"
+        [class.listening]="voice.listening()"
+        [disabled]="assistant.busy()"
+        [attr.aria-pressed]="voice.listening()"
+        [attr.aria-label]="'shoppingAssistant.speak' | cxTranslate"
+        [title]="'shoppingAssistant.speak' | cxTranslate"
+        (click)="talk()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect class="full" x="9" y="3" width="6" height="11" rx="3" />
+          <path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3m-3 0h6" />
+        </svg>
+      </button>
+    }
+    <button type="submit" class="btn btn-primary" [disabled]="assistant.busy() || !draft().trim()">
+      {{ 'shoppingAssistant.send' | cxTranslate }}
+    </button>
+  </form>
+  <p class="notice" role="status">
+    @if (voice.listening()) {
+      {{ 'shoppingAssistant.voice.listening' | cxTranslate }}
+    } @else if (voice.problem()) {
+      {{ 'shoppingAssistant.voice.' + voice.problem() | cxTranslate }}
+    }
+  </p>
+  <p class="notice">
+    {{ 'shoppingAssistant.notice' | cxTranslate }}
+    @if (voice.canListen || voice.canRead) {
+      {{ 'shoppingAssistant.voice.notice' | cxTranslate }}
+    }
+  </p>
+</section>
