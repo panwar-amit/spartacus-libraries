@@ -14,6 +14,8 @@ interface Recognition {
   abort(): void;
 }
 
+/** A point inside of a price ends nothing. The marks of Hindi, Japanese and Chinese always end a sentence, also without a space after them. */
+const SENTENCE = /[^.!?।॥。！？\n]+(?:[.!?](?!\s|$)[^.!?।॥。！？\n]+)*[.!?।॥。！？]*/g;
 const READ = 'shopping-assistant-reads';
 
 /** Listening and reading aloud with what the browser has. The agentic commerce server gets text only, never sound. */
@@ -101,7 +103,7 @@ export class AssistantVoiceService {
     this.quiet();
     const voice = pickVoice(this.window?.speechSynthesis?.getVoices() ?? [], locale);
     const plain = text.replace(/\*\*|^#+\s|^\s*[-*•]\s/gm, '');
-    for (const sentence of plain.match(/[^.!?。！？\n]+(?:[.!?。！？](?!\s|$)[^.!?。！？\n]+)*[.!?。！？]*/g) ?? []) {
+    for (const sentence of plain.match(SENTENCE) ?? []) {
       if (sentence.trim()) {
         const spoken = new SpeechSynthesisUtterance(sentence.trim());
         spoken.lang = voice?.lang ?? locale;

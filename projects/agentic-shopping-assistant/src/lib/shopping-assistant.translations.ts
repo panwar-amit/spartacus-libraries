@@ -9,6 +9,7 @@ export const assistantTranslations: TranslationResources = {
         placeholder: 'Your message',
         send: 'Send',
         speak: 'Speak your message',
+        speakIn: 'You speak {{language}}. Change the language',
         readAloud: 'Read answers aloud',
         voice: {
           listening: 'I am listening…',
@@ -73,6 +74,7 @@ export const assistantTranslations: TranslationResources = {
         placeholder: 'Ihre Nachricht',
         send: 'Senden',
         speak: 'Nachricht sprechen',
+        speakIn: 'Sie sprechen {{language}}. Sprache wechseln',
         readAloud: 'Antworten vorlesen',
         voice: {
           listening: 'Ich höre zu…',
@@ -137,6 +139,7 @@ export const assistantTranslations: TranslationResources = {
         placeholder: 'आपका संदेश',
         send: 'भेजें',
         speak: 'संदेश बोलें',
+        speakIn: 'बोलने की भाषा {{language}} है। भाषा बदलें',
         readAloud: 'जवाब पढ़कर सुनाएँ',
         voice: {
           listening: 'मैं सुन रही हूँ…',

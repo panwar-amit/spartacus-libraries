@@ -1,4 +1,4 @@
-import { pickVoice } from './assistant-voices';
+import { localeOf, pickVoice } from './assistant-voices';
 
 const voice = (name: string, lang: string) => ({ name, lang }) as SpeechSynthesisVoice;
 const mac = [
@@ -41,5 +41,25 @@ describe('pickVoice', () => {
   it('leaves the choice to the browser if no voice fits', () => {
     expect(name(mac, 'ja-JP')).toBeUndefined();
     expect(name([voice('Fred', 'en-US')], 'en-US')).toBeUndefined();
+  });
+});
+
+describe('localeOf', () => {
+  const india = ['en-IN', 'hi-IN'];
+
+  it('finds a Hindi answer on an English page, also with English names in it', () => {
+    expect(localeOf('चावल का भाव ₹69 प्रति किलो है।', india)).toBe('hi-IN');
+    expect(localeOf('मैंने Sona Masoori Rice 5 kg आपके कार्ट में डाल दिया है।', india)).toBe('hi-IN');
+  });
+
+  it('finds an English answer on a Hindi page', () => {
+    expect(localeOf('Atta (आटा) is whole wheat flour. The bag of 5 kg is cheaper.', ['hi-IN', 'en-IN'])).toBe('en-IN');
+  });
+
+  it('stays with the page if the letters do not tell', () => {
+    expect(localeOf('₹345.00', ['hi-IN', 'en-IN'])).toBe('hi-IN');
+    expect(localeOf('Guten Tag', ['de-DE', 'en-US'])).toBe('de-DE');
+    expect(localeOf('नमस्ते', ['en-US'])).toBe('en-US');
+    expect(localeOf('カメラを見せて', ['en-US', 'ja-JP'])).toBe('ja-JP');
   });
 });

@@ -10,6 +10,11 @@ export abstract class ShoppingAssistantConfig {
   shoppingAssistant?: {
     /** The region of a language in a base site, for the voice. For example 'apparel-uk-spa': { en: 'en-GB' }. Without it, English is en-US. */
     locales?: Record<string, Record<string, string>>;
+    /**
+     * The languages in which customers of a base site speak, for example 'india-spa': ['en', 'hi']. With two or more, a small
+     * button at the microphone changes between them, and an answer in Hindi is read by a Hindi voice on English pages too.
+     */
+    spoken?: Record<string, string[]>;
   };
 }
 

@@ -18,6 +18,7 @@ import { AssistantIconComponent } from './assistant-icon.component';
 import { AssistantProductComponent } from './assistant-product.component';
 import { AssistantTextComponent } from './assistant-text.component';
 import { AssistantVoiceService } from './assistant-voice.service';
+import { localeOf } from './assistant-voices';
 import { ShoppingAssistantService } from './shopping-assistant.service';
 
 /** The open chat. Loaded when the customer opens it for the first time. */
@@ -36,6 +37,12 @@ export class AssistantPanelComponent {
   protected readonly starters = computed(() => {
     const { sku, signedIn } = this.assistant.place();
     return [sku ? 'aboutThis' : 'find', 'cart', signedIn ? 'order' : 'present'];
+  });
+
+  /** The language at the microphone in its own words, for example हिन्दी. Undefined if there is nothing to choose. */
+  protected readonly spoken = computed(() => {
+    const [language] = this.assistant.spoken().split('-');
+    return this.assistant.locales().length > 1 ? (new Intl.DisplayNames([language], { type: 'language' }).of(language) ?? language) : undefined;
   });
 
   private readonly field = viewChild.required<ElementRef<HTMLTextAreaElement>>('field');
@@ -87,7 +94,7 @@ export class AssistantPanelComponent {
       this.voice.finish();
     } else {
       this.voice.listen(
-        this.assistant.locale(),
+        this.assistant.spoken(),
         (words) => this.draft.set(words),
         (words) => this.send(words),
       );
@@ -98,7 +105,8 @@ export class AssistantPanelComponent {
     const all = this.assistant.entries();
     const answer = all.slice(all.map((e) => e.kind).lastIndexOf('customer') + 1);
     if (this.voice.reads()) {
-      this.voice.read(answer.map((e) => (e.kind === 'assistant' ? e.text : '')).join('\n'), this.assistant.locale());
+      const text = answer.map((e) => (e.kind === 'assistant' ? e.text : '')).join('\n');
+      this.voice.read(text, localeOf(text, this.assistant.locales()));
     }
   }
 

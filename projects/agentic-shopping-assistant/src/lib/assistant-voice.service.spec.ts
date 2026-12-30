@@ -72,6 +72,13 @@ describe('AssistantVoiceService', () => {
     expect(spoken[0].lang).toBe('en-US');
   });
 
+  it('ends a sentence at the Hindi mark, and at the Japanese one without a space', () => {
+    create().read('यह ₹58.50 का है। क्या मैं इसे डाल दूँ?', 'hi-IN');
+    expect(spoken.map((s) => s.text)).toEqual(['यह ₹58.50 का है।', 'क्या मैं इसे डाल दूँ?']);
+    create().read('はい。あります。', 'ja-JP');
+    expect(spoken.map((s) => s.text)).toEqual(['はい。', 'あります。']);
+  });
+
   it('reads aloud only if the customer wants it, and is quiet at once', () => {
     const voice = create();
     expect(voice.reads()).toBeFalse();

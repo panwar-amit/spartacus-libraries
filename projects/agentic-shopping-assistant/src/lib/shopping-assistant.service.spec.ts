@@ -20,7 +20,7 @@ describe('ShoppingAssistantService', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
-        { provide: ShoppingAssistantConfig, useValue: { shoppingAssistant: { locales: { uk: { en: 'en-GB' } } } } },
+        { provide: ShoppingAssistantConfig, useValue: { shoppingAssistant: { locales: { uk: { en: 'en-GB' }, india: { en: 'en-IN' } }, spoken: { india: ['en', 'hi'] } } } },
         {
           provide: AssistantClient,
           useValue: {
@@ -63,8 +63,19 @@ describe('ShoppingAssistantService', () => {
   });
 
   it('knows the region of the page for the voice', () => {
-    expect(create().locale()).toBe('en-US');
-    expect(create('uk').locale()).toBe('en-GB');
+    expect(create().locales()).toEqual(['en-US']);
+    expect(create('uk').locales()).toEqual(['en-GB']);
+  });
+
+  it('starts at the microphone with the language of the page and goes round', () => {
+    const service = create('india');
+    expect(service.locales()).toEqual(['en-IN', 'hi-IN']);
+    const heard = [service.spoken()];
+    for (let i = 0; i < 2; i++) {
+      service.speakNext();
+      heard.push(service.spoken());
+    }
+    expect(heard).toEqual(['en-IN', 'hi-IN', 'en-IN']);
   });
 
   it('joins the pieces of an answer and sends the conversation next time', async () => {

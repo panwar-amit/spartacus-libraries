@@ -201,6 +201,26 @@ form textarea {
   border-radius: 0.5rem;
 }
 
+.speech {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.language {
+  min-height: 1.5rem;
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  color: var(--cx-color-primary, #0070f2);
+  background: none;
+  border: 1px solid currentcolor;
+  border-radius: 0.75rem;
+}
+.language:disabled {
+  opacity: 0.5;
+}
+
 .notice {
   padding: 0 1rem 0.5rem;
   margin: 0;

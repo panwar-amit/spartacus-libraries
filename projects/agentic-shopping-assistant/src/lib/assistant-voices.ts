@@ -29,6 +29,24 @@ export function pickVoice(voices: SpeechSynthesisVoice[], locale: string): Speec
     .sort((a, b) => rate(b) - rate(a))[0];
 }
 
+/** Which letters a language uses, where the name of its script is not that of its letters. */
+const LETTERS: Record<string, string[]> = { Jpan: ['Hira', 'Kana', 'Hani'], Hans: ['Hani'], Hant: ['Hani'], Kore: ['Hang'] };
+
+/**
+ * The language of a text among those of the shop, seen from its letters. If they do not tell, it is the first one.
+ * An English voice cannot read Hindi letters, but a Hindi voice can read English names of products: a fifth of Hindi is enough.
+ */
+export function localeOf(text: string, locales: string[]): string {
+  const all = text.match(/[\p{L}\p{M}]/gu)?.length ?? 0;
+  const scripts = locales.map((locale) => {
+    const script = new Intl.Locale(locale).maximize().script ?? 'Latn';
+    const letters = (LETTERS[script] ?? [script]).map((s) => `\\p{Script=${s}}`).join('');
+    return { locale, latin: script === 'Latn', share: (text.match(new RegExp(`[${letters}]`, 'gu'))?.length ?? 0) / (all || 1) };
+  });
+  const others = scripts.filter((s) => !s.latin && s.share >= 0.2).sort((a, b) => b.share - a.share);
+  return (others[0] ?? scripts.find((s) => s.latin && s.share > 0) ?? scripts[0]).locale;
+}
+
 /** Android writes en_US. */
 function tag(voice: SpeechSynthesisVoice): string {
   return voice.lang.replace('_', '-').toLowerCase();
