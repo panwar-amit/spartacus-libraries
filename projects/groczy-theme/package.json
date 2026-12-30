@@ -1,0 +1,35 @@
+{
+  "name": "groczy-theme-sap",
+  "version": "1.0.0",
+  "description": "Colours and shapes of the grocery store Groczy for SAP Commerce composable storefront (Spartacus).",
+  "keywords": [
+    "sap-commerce",
+    "composable-storefront",
+    "spartacus",
+    "theme"
+  ],
+  "homepage": "https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/groczy-theme#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panwar-amit/spartacus-libraries.git",
+    "directory": "projects/groczy-theme"
+  },
+  "license": "Apache-2.0",
+  "author": "Amit Panwar",
+  "private": true,
+  "scripts": {
+    "prepublishOnly": "echo 'This folder has the sources. Publish the built package, see docs/publishing.md' && exit 1"
+  },
+  "files": [
+    "groczy.css"
+  ],
+  "style": "groczy.css",
+  "exports": {
+    ".": {
+      "style": "./groczy.css",
+      "default": "./groczy.css"
+    },
+    "./groczy.css": "./groczy.css",
+    "./package.json": "./package.json"
+  }
+}

@@ -137,6 +137,44 @@
           }
         }
       }
+    },
+    "groczy-banners": {
+      "projectType": "library",
+      "root": "projects/groczy-banners",
+      "sourceRoot": "projects/groczy-banners/src",
+      "prefix": "groczy-banners",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-banners/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-gst": {
+      "projectType": "library",
+      "root": "projects/groczy-gst",
+      "sourceRoot": "projects/groczy-gst/src",
+      "prefix": "groczy-gst",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-gst/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }

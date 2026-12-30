@@ -9,10 +9,13 @@ Libraries for SAP Commerce composable storefront (Spartacus). Each one is a pack
 | [easy-apple-pay](projects/easy-apple-pay/README.md) | `easy-apple-pay-sap` | Apple Pay on the payment page, and "Buy with Apple Pay" |
 | [easy-google-login](projects/easy-google-login/README.md) | `easy-google-login-sap` | Sign in with Google |
 | [easy-apple-login](projects/easy-apple-login/README.md) | `easy-apple-login-sap` | Sign in with Apple |
+| [groczy-theme](projects/groczy-theme/README.md) | `groczy-theme-sap` | The look of the grocery store Groczy |
+| [groczy-banners](projects/groczy-banners/README.md) | `groczy-banners-sap` | Tiles and promotion banners with a real headline, for each screen |
+| [groczy-gst](projects/groczy-gst/README.md) | `groczy-gst-sap` | The Indian GST in cart, checkout and order |
 
 Two more hold what others share, and nobody installs them directly: [easy-wallets](projects/easy-wallets/README.md) and [easy-logins](projects/easy-logins/README.md).
 
-Each library needs an easy extension in SAP Commerce. Its README says which one.
+Each library but the theme works with an easy extension in SAP Commerce. Its README says which one. The three for [Groczy](https://github.com/panwar-amit/easy-grocery) can be used apart from each other.
 
 All are for composable storefront 221121.21 and Angular 21.
 
