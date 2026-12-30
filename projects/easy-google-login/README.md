@@ -5,7 +5,7 @@ Puts the button of Google below the login form of SAP Commerce composable storef
 - New customers get an account, with name and e-mail address from Google.
 - Customers who have an account already enter its password once. Then the two are connected.
 - The button is Google's own, drawn by Google's script. The page loads it only where the login form is.
-- English and German texts.
+- English, German and Hindi texts.
 
 ## What you need
 

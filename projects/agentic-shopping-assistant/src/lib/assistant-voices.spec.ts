@@ -32,6 +32,12 @@ describe('pickVoice', () => {
     );
   });
 
+  it('has an Indian voice for English in India, a female one if there is one', () => {
+    expect(name(mac, 'en-IN')).toBe('Rishi');
+    expect(name([...mac, voice('Google US English', 'en-US'), voice('Tara', 'en-IN')], 'en-IN')).toBe('Tara');
+    expect(name([voice('Samantha', 'en-US')], 'en-IN')).toBe('Samantha');
+  });
+
   it('has a female voice for Hindi', () => {
     const hindi = [voice('Google Hindi Male', 'hi-IN'), voice('Lekha', 'hi-IN')];
     expect(name([...mac, ...hindi], 'hi-IN')).toBe('Lekha');

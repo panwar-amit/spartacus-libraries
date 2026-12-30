@@ -47,7 +47,7 @@ import { ShoppingAssistantConfig } from 'agentic-shopping-assistant-sap';
 
 provideConfig(<ShoppingAssistantConfig>{
   shoppingAssistant: {
-    locales: { 'apparel-uk-spa': { en: 'en-GB' } }, // the region of the voice. Without it, English is American
+    locales: { 'apparel-uk-spa': { en: 'en-GB' } }, // the region of the voice. Without it, English is American. With en-IN, an Indian voice comes first
     answers: { 'india-spa': ['en', 'hi'] }, // customers write in both, whatever the language of the page
   },
 });
