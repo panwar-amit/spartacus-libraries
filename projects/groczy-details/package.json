@@ -1,0 +1,37 @@
+{
+  "name": "groczy-details-sap",
+  "version": "1.0.0",
+  "description": "Price per kilo, vegetarian mark, allergens and shelf life of groceries, in SAP Commerce composable storefront (Spartacus).",
+  "keywords": [
+    "sap-commerce",
+    "composable-storefront",
+    "spartacus",
+    "angular",
+    "grocery",
+    "allergens",
+    "unit-price",
+    "india"
+  ],
+  "homepage": "https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/groczy-details#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panwar-amit/spartacus-libraries.git",
+    "directory": "projects/groczy-details"
+  },
+  "license": "Apache-2.0",
+  "author": "Amit Panwar",
+  "private": true,
+  "scripts": {
+    "prepublishOnly": "echo 'This folder has the sources. Publish the built package, see docs/publishing.md' && exit 1"
+  },
+  "peerDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@spartacus/core": "~221121.21.0",
+    "@spartacus/storefront": "~221121.21.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.8.1"
+  }
+}

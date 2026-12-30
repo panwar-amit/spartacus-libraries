@@ -175,6 +175,25 @@
           }
         }
       }
+    },
+    "groczy-details": {
+      "projectType": "library",
+      "root": "projects/groczy-details",
+      "sourceRoot": "projects/groczy-details/src",
+      "prefix": "groczy-details",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-details/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }
