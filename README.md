@@ -13,6 +13,7 @@ Libraries for SAP Commerce composable storefront (Spartacus). Each one is a pack
 | [groczy-banners](projects/groczy-banners/README.md) | `groczy-banners-sap` | Tiles and promotion banners with a real headline, for each screen |
 | [groczy-gst](projects/groczy-gst/README.md) | `groczy-gst-sap` | The Indian GST in cart, checkout and order |
 | [groczy-details](projects/groczy-details/README.md) | `groczy-details-sap` | Price per kilo, vegetarian mark, allergens and shelf life |
+| [groczy-slots](projects/groczy-slots/README.md) | `groczy-slots-sap` | Choosing a day and a time window for the delivery |
 
 Two more hold what others share, and nobody installs them directly: [easy-wallets](projects/easy-wallets/README.md) and [easy-logins](projects/easy-logins/README.md).
 

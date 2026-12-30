@@ -194,6 +194,25 @@
           }
         }
       }
+    },
+    "groczy-slots": {
+      "projectType": "library",
+      "root": "projects/groczy-slots",
+      "sourceRoot": "projects/groczy-slots/src",
+      "prefix": "groczy-slots",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-slots/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }
