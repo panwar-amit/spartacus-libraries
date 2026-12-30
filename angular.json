@@ -213,6 +213,44 @@
           }
         }
       }
+    },
+    "groczy-substitutes": {
+      "projectType": "library",
+      "root": "projects/groczy-substitutes",
+      "sourceRoot": "projects/groczy-substitutes/src",
+      "prefix": "groczy-substitutes",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-substitutes/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-buy-again": {
+      "projectType": "library",
+      "root": "projects/groczy-buy-again",
+      "sourceRoot": "projects/groczy-buy-again/src",
+      "prefix": "groczy-buy-again",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-buy-again/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }

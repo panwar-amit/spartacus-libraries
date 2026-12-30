@@ -14,10 +14,12 @@ Libraries for SAP Commerce composable storefront (Spartacus). Each one is a pack
 | [groczy-gst](projects/groczy-gst/README.md) | `groczy-gst-sap` | The Indian GST in cart, checkout and order |
 | [groczy-details](projects/groczy-details/README.md) | `groczy-details-sap` | Price per kilo, vegetarian mark, allergens and shelf life |
 | [groczy-slots](projects/groczy-slots/README.md) | `groczy-slots-sap` | Choosing a day and a time window for the delivery |
+| [groczy-substitutes](projects/groczy-substitutes/README.md) | `groczy-substitutes-sap` | Something similar for a product that is sold out |
+| [groczy-buy-again](projects/groczy-buy-again/README.md) | `groczy-buy-again-sap` | What a customer has bought before, to buy it again |
 
 Two more hold what others share, and nobody installs them directly: [easy-wallets](projects/easy-wallets/README.md) and [easy-logins](projects/easy-logins/README.md).
 
-Each library but the theme works with an easy extension in SAP Commerce. Its README says which one. The four for [Groczy](https://github.com/panwar-amit/easy-grocery) can be used apart from each other.
+Each library but the theme works with an easy extension in SAP Commerce. Its README says which one. Those for [Groczy](https://github.com/panwar-amit/easy-grocery) can be used apart from each other.
 
 All are for composable storefront 221121.21 and Angular 21.
 
