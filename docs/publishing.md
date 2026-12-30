@@ -51,6 +51,8 @@ npm publish ./dist/my-library
 
 **Publish the folder in `dist/`, never the one in `projects/`.** The one in `projects/` has only the sources, and npm refuses it.
 
+**If other libraries use this one, publish it first.** npm cannot install `easy-google-pay-sap` before `easy-wallets-sap` is there.
+
 **7. Mark the commit:**
 
 ```bash

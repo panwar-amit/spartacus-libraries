@@ -17,7 +17,15 @@
       "DOM",
       "DOM.Iterable",
       "DOM.AsyncIterable"
-    ]
+    ],
+    "paths": {
+      "easy-wallets-sap": [
+        "./dist/easy-wallets"
+      ],
+      "easy-logins-sap": [
+        "./dist/easy-logins"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "strictInjectionParameters": true,

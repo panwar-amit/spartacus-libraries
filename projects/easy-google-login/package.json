@@ -1,0 +1,33 @@
+{
+  "name": "easy-google-login-sap",
+  "version": "1.0.0",
+  "description": "Sign in with Google for SAP Commerce composable storefront (Spartacus).",
+  "keywords": [
+    "sap-commerce",
+    "composable-storefront",
+    "spartacus",
+    "angular",
+    "login",
+    "google",
+    "sign-in-with-google"
+  ],
+  "homepage": "https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/easy-google-login#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panwar-amit/spartacus-libraries.git",
+    "directory": "projects/easy-google-login"
+  },
+  "license": "Apache-2.0",
+  "author": "Amit Panwar",
+  "private": true,
+  "scripts": {
+    "prepublishOnly": "echo 'This folder has the sources. Publish the built package, see docs/publishing.md' && exit 1"
+  },
+  "peerDependencies": {
+    "@angular/core": "^21.2.0"
+  },
+  "dependencies": {
+    "easy-logins-sap": "^1.0.0",
+    "tslib": "^2.8.1"
+  }
+}

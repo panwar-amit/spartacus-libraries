@@ -1,0 +1,24 @@
+@if (wallets().length && amount() > 0) {
+  <section class="wallets" [class.unusable]="!usable()" [class.working]="busy()" [attr.aria-busy]="busy()">
+    <h3>{{ 'easyWallets.buyNow' | cxTranslate }}</h3>
+    <easy-wallet-buttons
+      [wallets]="wallets()"
+      [amount]="amount()"
+      [currency]="currency()"
+      [express]="true"
+      (usable)="usable.set($event)"
+      (clicked)="open($event)"
+      (addressed)="deliverTo($event)"
+      (deliveryChosen)="deliverBy($event)"
+      (confirmed)="buy($event)"
+      (closed)="close()"
+    />
+    <p>
+      {{ 'easyWallets.buyNote' | cxTranslate }}
+      <a [routerLink]="{ cxRoute: 'termsAndConditions' } | cxUrl" target="_blank">{{ 'easyWallets.terms' | cxTranslate }}</a>.
+    </p>
+    @if (busy()) {
+      <p role="status">{{ 'easyWallets.working' | cxTranslate }}</p>
+    }
+  </section>
+}

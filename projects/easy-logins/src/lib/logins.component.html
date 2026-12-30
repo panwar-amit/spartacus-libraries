@@ -1,0 +1,25 @@
+@if (offers().length > missing().length) {
+  <section [class.working]="working()" [attr.aria-busy]="working()">
+    @if (connection(); as at) {
+      <form (ngSubmit)="connect()">
+        <h3>{{ 'easyLogins.connect' | cxTranslate: { name: at.offer.name } }}</h3>
+        <p>{{ 'easyLogins.connectNote' | cxTranslate: { email: at.email, name: at.offer.name } }}</p>
+        <label>
+          <span>{{ 'easyLogins.password' | cxTranslate }}</span>
+          <input class="form-control" type="password" name="password" autocomplete="current-password" required [(ngModel)]="password" />
+        </label>
+        <button class="btn btn-block btn-primary" type="submit" [disabled]="working()">{{ 'easyLogins.connectNow' | cxTranslate }}</button>
+        <button class="btn btn-block btn-secondary" type="button" [disabled]="working()" (click)="back()">{{ 'easyLogins.back' | cxTranslate }}</button>
+        <a class="btn-link" [routerLink]="{ cxRoute: 'forgotPassword' } | cxUrl">{{ 'easyLogins.forgot' | cxTranslate }}</a>
+      </form>
+    } @else {
+      <p class="or">{{ 'easyLogins.or' | cxTranslate }}</p>
+      @for (offer of offers(); track offer.id) {
+        <div #place class="place" [attr.data-login]="offer.id" [hidden]="missing().includes(offer.id)"></div>
+      }
+    }
+    @if (problem(); as code) {
+      <p class="problem" role="alert">{{ 'easyLogins.problem.' + code | cxTranslate }}</p>
+    }
+  </section>
+}

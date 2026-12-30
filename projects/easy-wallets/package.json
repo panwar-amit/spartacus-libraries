@@ -1,0 +1,39 @@
+{
+  "name": "easy-wallets-sap",
+  "version": "1.0.0",
+  "description": "What Google Pay and Apple Pay have in common in SAP Commerce composable storefront (Spartacus). Install easy-google-pay-sap or easy-apple-pay-sap.",
+  "keywords": [
+    "sap-commerce",
+    "composable-storefront",
+    "spartacus",
+    "angular",
+    "checkout",
+    "stripe"
+  ],
+  "homepage": "https://github.com/panwar-amit/spartacus-libraries/tree/main/projects/easy-wallets#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/panwar-amit/spartacus-libraries.git",
+    "directory": "projects/easy-wallets"
+  },
+  "license": "Apache-2.0",
+  "author": "Amit Panwar",
+  "private": true,
+  "scripts": {
+    "prepublishOnly": "echo 'This folder has the sources. Publish the built package, see docs/publishing.md' && exit 1"
+  },
+  "peerDependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "@spartacus/cart": "~221121.21.0",
+    "@spartacus/checkout": "~221121.21.0",
+    "@spartacus/core": "~221121.21.0",
+    "@spartacus/order": "~221121.21.0",
+    "@spartacus/storefront": "~221121.21.0",
+    "rxjs": "^7.8.0"
+  },
+  "dependencies": {
+    "tslib": "^2.8.1"
+  }
+}

@@ -42,6 +42,8 @@ cd /path/to/storefront
 npm install /path/to/spartacus-libraries/dist/my-library-0.1.0.tgz
 ```
 
+A library that uses another one of this repository needs the package files of both in the same command, for example `easy-wallets-sap-1.0.0.tgz` and `easy-google-pay-sap-1.0.0.tgz`.
+
 After a change, do the same again. If the storefront still shows the old one, delete its folder `.angular/cache` and start it again.
 
 ## Rules for the code

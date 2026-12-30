@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+.wallets {
+  margin: 1rem 0;
+}
+/* The buttons stay in the page: Stripe draws them only in a place with a width, and tells only then if there is a wallet. */
+.unusable {
+  margin: 0;
+}
+.unusable > :not(easy-wallet-buttons) {
+  display: none;
+}
+h3 {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+p {
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+}
+.or {
+  border-top: 1px solid var(--cx-color-light, #d3d6db);
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+}
+.working {
+  opacity: 0.5;
+  pointer-events: none;
+}

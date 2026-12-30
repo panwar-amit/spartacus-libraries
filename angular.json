@@ -23,6 +23,120 @@
           }
         }
       }
+    },
+    "easy-wallets": {
+      "projectType": "library",
+      "root": "projects/easy-wallets",
+      "sourceRoot": "projects/easy-wallets/src",
+      "prefix": "easy-wallets",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/easy-wallets/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "easy-google-pay": {
+      "projectType": "library",
+      "root": "projects/easy-google-pay",
+      "sourceRoot": "projects/easy-google-pay/src",
+      "prefix": "easy-google-pay",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/easy-google-pay/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "easy-apple-pay": {
+      "projectType": "library",
+      "root": "projects/easy-apple-pay",
+      "sourceRoot": "projects/easy-apple-pay/src",
+      "prefix": "easy-apple-pay",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/easy-apple-pay/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "easy-logins": {
+      "projectType": "library",
+      "root": "projects/easy-logins",
+      "sourceRoot": "projects/easy-logins/src",
+      "prefix": "easy-logins",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/easy-logins/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "easy-google-login": {
+      "projectType": "library",
+      "root": "projects/easy-google-login",
+      "sourceRoot": "projects/easy-google-login/src",
+      "prefix": "easy-google-login",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/easy-google-login/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "easy-apple-login": {
+      "projectType": "library",
+      "root": "projects/easy-apple-login",
+      "sourceRoot": "projects/easy-apple-login/src",
+      "prefix": "easy-apple-login",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/easy-apple-login/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }

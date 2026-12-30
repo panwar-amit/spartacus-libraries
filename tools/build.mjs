@@ -3,10 +3,14 @@
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { libraries, readJson } from './libraries.mjs';
+import { libraries, readJson, used } from './libraries.mjs';
 
 const options = process.argv.slice(2);
-for (const library of libraries(options.filter((o) => o !== '--pack'))) {
+const asked = libraries(options.filter((o) => o !== '--pack'));
+for (const library of used(asked)) {
+  await buildOne(library);
+}
+for (const library of asked) {
   await buildOne(library);
   if (options.includes('--pack')) {
     execFileSync('npm', ['pack', `./dist/${library}`, '--pack-destination', 'dist'], { stdio: 'inherit' });
@@ -21,7 +25,7 @@ async function buildOne(library) {
     rmSync(folder, { recursive: true, force: true });
   }
   execFileSync('node_modules/.bin/ngc', ['-p', `${source}/tsconfig.lib.json`], { stdio: 'inherit' });
-  await build({
+  const result = await build({
     entryPoints: { [file]: `${out}/index.js` },
     outdir: `${dist}/fesm2022`,
     outExtension: { '.js': '.mjs' },
@@ -31,7 +35,14 @@ async function buildOne(library) {
     target: 'es2022',
     charset: 'utf8', // the shop's build finds what it has to finish by the letter ɵ, and not if it is escaped
     packages: 'external',
+    // Named, because tsconfig.json says where the libraries of this repository are, and esbuild would copy them in.
+    external: Object.keys(published.dependencies ?? {}),
+    metafile: true,
   });
+  const foreign = Object.keys(result.metafile.inputs).find((input) => !input.startsWith(`${out}/`));
+  if (foreign) {
+    throw new Error(`${library} would contain a copy of ${foreign}. A shop would then have it twice`);
+  }
   if (!/ɵɵngDeclare/.test(readFileSync(`${dist}/fesm2022/${file}.mjs`, 'utf8'))) {
     throw new Error(`${library} would not work in a shop: nothing in it is marked for the Angular linker`);
   }

@@ -5,6 +5,14 @@ Libraries for SAP Commerce composable storefront (Spartacus). Each one is a pack
 | Library | Name on npm | What a shop gets |
 |---|---|---|
 | [agentic-shopping-assistant](projects/agentic-shopping-assistant/README.md) | `agentic-shopping-assistant-sap` | A shopping assistant that finds products, fills the cart and leads to the checkout, by text or voice |
+| [easy-google-pay](projects/easy-google-pay/README.md) | `easy-google-pay-sap` | Google Pay on the payment page, and "Buy with Google Pay" |
+| [easy-apple-pay](projects/easy-apple-pay/README.md) | `easy-apple-pay-sap` | Apple Pay on the payment page, and "Buy with Apple Pay" |
+| [easy-google-login](projects/easy-google-login/README.md) | `easy-google-login-sap` | Sign in with Google |
+| [easy-apple-login](projects/easy-apple-login/README.md) | `easy-apple-login-sap` | Sign in with Apple |
+
+Two more hold what others share, and nobody installs them directly: [easy-wallets](projects/easy-wallets/README.md) and [easy-logins](projects/easy-logins/README.md).
+
+Each library needs an easy extension in SAP Commerce. Its README says which one.
 
 All are for composable storefront 221121.21 and Angular 21.
 

@@ -40,6 +40,16 @@ Read the [rules for the code](develop.md#rules-for-the-code) first.
 
 **Something from SAP Commerce.** Call it over OCC, and give the address as an OCC endpoint in the module, so that a shop can change it. If OCC does not have it, write an OCC service, for example as an [easy extension](https://github.com/panwar-amit/intelligent-easy-extensions).
 
+## Two libraries that share code
+
+Put the shared part into a library of its own, as `easy-wallets` is for `easy-google-pay` and `easy-apple-pay`:
+
+1. In the `package.json` of the library that uses it, add the npm name of the shared one to `dependencies`, for example `"easy-wallets-sap": "^1.0.0"`.
+2. In `tsconfig.json` of the repository, add the npm name to `paths`, with its folder in `dist/`.
+3. Import it by its npm name, never by a path into its folder.
+
+`npm test` and `npm run build` then build the shared library first. It stays a package of its own, so a shop that installs both libraries gets the shared part once.
+
 ## 4. Try it, and list it
 
 Try it [in a storefront](develop.md#try-a-library-in-a-storefront). Then add a row to the table in the [README](../README.md) of this repository, and [publish](publishing.md) it.
