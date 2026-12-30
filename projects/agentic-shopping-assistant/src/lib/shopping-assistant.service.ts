@@ -35,10 +35,8 @@ export class ShoppingAssistantService {
   readonly doing = signal('');
   /** Set if the last question got no answer. An empty text means that nobody knows why. */
   readonly problem = signal<string | undefined>(undefined);
-  /** Languages with their region, for listening and reading aloud. The first one is that of the page. */
+  /** Languages with their region. The first one is that of the page: the microphone listens in it. Answers can be in all of them. */
   readonly locales = signal(['en-US']);
-  /** What the customer speaks. The browser has to know it before it listens. */
-  readonly spoken = signal('en-US');
   readonly place = signal<Place>({ signedIn: false });
   readonly canRetry = computed(() => this.problem() !== undefined && !!this.unanswered);
 
@@ -55,10 +53,9 @@ export class ShoppingAssistantService {
       .pipe(distinctUntilChanged())
       .subscribe((site) => void this.enter(site));
     combineLatest([this.sites.getActive(), this.languages.getActive()]).subscribe(([site, language]) => {
-      const { locales, spoken } = this.config.shoppingAssistant ?? {};
-      const all = [language, ...(spoken?.[site] ?? [])].map((l) => locales?.[site]?.[l] ?? REGIONS[l] ?? l.replace('_', '-'));
+      const { locales, answers } = this.config.shoppingAssistant ?? {};
+      const all = [language, ...(answers?.[site] ?? [])].map((l) => locales?.[site]?.[l] ?? REGIONS[l] ?? l.replace('_', '-'));
       this.locales.set([...new Set(all)]);
-      this.spoken.set(all[0]);
     });
     this.routing.getRouterState().subscribe((r) =>
       this.place.update((p) => ({ ...p, sku: r.state?.params?.['productCode'], query: r.state?.params?.['query'] })),
@@ -86,12 +83,6 @@ export class ShoppingAssistantService {
     if (this.unanswered && !this.busy()) {
       await this.ask(this.unanswered);
     }
-  }
-
-  /** The next language at the microphone. */
-  speakNext(): void {
-    const all = this.locales();
-    this.spoken.set(all[(all.indexOf(this.spoken()) + 1) % all.length]);
   }
 
   /** The customer pressed the button of a product. */

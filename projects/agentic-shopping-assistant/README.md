@@ -48,7 +48,7 @@ import { ShoppingAssistantConfig } from 'agentic-shopping-assistant-sap';
 provideConfig(<ShoppingAssistantConfig>{
   shoppingAssistant: {
     locales: { 'apparel-uk-spa': { en: 'en-GB' } }, // the region of the voice. Without it, English is American
-    spoken: { 'india-spa': ['en', 'hi'] }, // customers speak both, whatever the language of the page
+    answers: { 'india-spa': ['en', 'hi'] }, // customers write in both, whatever the language of the page
   },
 });
 ```
@@ -62,7 +62,7 @@ provideConfig(<ShoppingAssistantConfig>{
 
 The microphone and reading aloud use what the browser has, and appear only there. **Some browsers send the voice, and the text to read, to their maker**. The chat says so. The microphone needs HTTPS or `localhost`. If your storefront sends a `Permissions-Policy`, it must allow `microphone=(self)`.
 
-A browser has to know the language before it listens. It takes the language of the page. If your customers speak several languages, name them in `spoken`: then a small button above the microphone changes the language, and an answer is read by a voice for its own letters, for example Hindi on an English page. Without `spoken`, there is no button and all is read in the language of the page.
+The microphone listens in the language of the page. Answers are read in it too, unless you name several languages in `answers`: then an answer is read by a voice for its own letters, for example Hindi on an English page.
 
 ## Privacy
 

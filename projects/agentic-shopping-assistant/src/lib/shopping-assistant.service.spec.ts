@@ -14,13 +14,14 @@ describe('ShoppingAssistantService', () => {
   let answers: (AssistantEvent[] | Error)[];
   let asked: AssistantRequest[];
   let signedIn: BehaviorSubject<boolean>;
+  let language: BehaviorSubject<string>;
   let actions: jasmine.SpyObj<AssistantActions>;
 
   function create(site = 'shop'): ShoppingAssistantService {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
-        { provide: ShoppingAssistantConfig, useValue: { shoppingAssistant: { locales: { uk: { en: 'en-GB' }, india: { en: 'en-IN' } }, spoken: { india: ['en', 'hi'] } } } },
+        { provide: ShoppingAssistantConfig, useValue: { shoppingAssistant: { locales: { uk: { en: 'en-GB' }, india: { en: 'en-IN' } }, answers: { india: ['en', 'hi'] } } } },
         {
           provide: AssistantClient,
           useValue: {
@@ -39,7 +40,7 @@ describe('ShoppingAssistantService', () => {
         { provide: RoutingService, useValue: { getRouterState: () => of({ state: { params: { productCode: '7' } } }) } },
         { provide: AuthService, useValue: { isUserLoggedIn: () => signedIn } },
         { provide: BaseSiteService, useValue: { getActive: () => of(site) } },
-        { provide: LanguageService, useValue: { getActive: () => of('en') } },
+        { provide: LanguageService, useValue: { getActive: () => language } },
         { provide: CurrencyService, useValue: { getActive: () => of('USD') } },
       ],
     });
@@ -53,6 +54,7 @@ describe('ShoppingAssistantService', () => {
     answers = [];
     asked = [];
     signedIn = new BehaviorSubject(false);
+    language = new BehaviorSubject('en');
     actions = jasmine.createSpyObj('AssistantActions', ['run']);
   });
 
@@ -67,15 +69,11 @@ describe('ShoppingAssistantService', () => {
     expect(create('uk').locales()).toEqual(['en-GB']);
   });
 
-  it('starts at the microphone with the language of the page and goes round', () => {
+  it('starts with the language of the page and changes with it', () => {
     const service = create('india');
     expect(service.locales()).toEqual(['en-IN', 'hi-IN']);
-    const heard = [service.spoken()];
-    for (let i = 0; i < 2; i++) {
-      service.speakNext();
-      heard.push(service.spoken());
-    }
-    expect(heard).toEqual(['en-IN', 'hi-IN', 'en-IN']);
+    language.next('hi');
+    expect(service.locales()).toEqual(['hi-IN', 'en-IN']);
   });
 
   it('joins the pieces of an answer and sends the conversation next time', async () => {

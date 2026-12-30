@@ -19,7 +19,6 @@ describe('AssistantPanelComponent', () => {
       place: signal({ signedIn: false }),
       canRetry: signal(false),
       locales: signal(['en-US']),
-      spoken: signal('en-US'),
       ...changes,
     };
     const voice = { stop: () => {}, reads: signal(false), listening: signal(false), problem: signal(''), canRead: false, canListen: false, ...voiceChanges };
@@ -36,32 +35,17 @@ describe('AssistantPanelComponent', () => {
     return { fixture, send };
   }
 
-  it('listens in the language of the button, and reads in that of the answer', () => {
+  it('listens in the language of the page, and reads in that of the answer', () => {
     const listen = jasmine.createSpy('listen');
     const read = jasmine.createSpy('read');
-    const spoken = signal('en-IN');
     const busy = signal(true);
     const entries = signal([{ kind: 'customer', text: 'x' }, { kind: 'assistant', text: 'यह चावल है।' }]);
-    const { fixture } = create(
-      { spoken, busy, entries, locales: signal(['en-IN', 'hi-IN']), speakNext: () => spoken.set('hi-IN') },
-      { listen, read, canListen: true, reads: signal(true) },
-    );
+    const { fixture } = create({ busy, entries, locales: signal(['en-IN', 'hi-IN']) }, { listen, read, canListen: true, reads: signal(true) });
     busy.set(false);
     fixture.detectChanges();
     expect(read).toHaveBeenCalledOnceWith('यह चावल है।', 'hi-IN');
-    const language: HTMLButtonElement = fixture.nativeElement.querySelector('.language');
-    expect(language.textContent?.trim()).toBe('English');
-    language.click();
-    fixture.detectChanges();
-    expect(language.textContent?.trim()).toBe('हिन्दी');
-    fixture.nativeElement.querySelector('.speech .round').click();
-    expect(listen.calls.mostRecent().args[0]).toBe('hi-IN');
-  });
-
-  it('has no button for the language where there is only one', () => {
-    const { fixture } = create({}, { canListen: true });
-    expect(fixture.nativeElement.querySelector('.speech .round')).not.toBeNull();
-    expect(fixture.nativeElement.querySelector('.language')).toBeNull();
+    fixture.nativeElement.querySelector('form .round').click();
+    expect(listen.calls.mostRecent().args[0]).toBe('en-IN');
   });
 
   it('clears the field also after a very quick Enter', () => {

@@ -39,12 +39,6 @@ export class AssistantPanelComponent {
     return [sku ? 'aboutThis' : 'find', 'cart', signedIn ? 'order' : 'present'];
   });
 
-  /** The language at the microphone in its own words, for example हिन्दी. Undefined if there is nothing to choose. */
-  protected readonly spoken = computed(() => {
-    const [language] = this.assistant.spoken().split('-');
-    return this.assistant.locales().length > 1 ? (new Intl.DisplayNames([language], { type: 'language' }).of(language) ?? language) : undefined;
-  });
-
   private readonly field = viewChild.required<ElementRef<HTMLTextAreaElement>>('field');
   private readonly log = viewChild.required<ElementRef<HTMLElement>>('log');
 
@@ -94,7 +88,7 @@ export class AssistantPanelComponent {
       this.voice.finish();
     } else {
       this.voice.listen(
-        this.assistant.spoken(),
+        this.assistant.locales()[0],
         (words) => this.draft.set(words),
         (words) => this.send(words),
       );
