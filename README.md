@@ -16,6 +16,7 @@ Libraries for SAP Commerce composable storefront (Spartacus). Each one is a pack
 | [groczy-slots](projects/groczy-slots/README.md) | `groczy-slots-sap` | Choosing a day and a time window for the delivery |
 | [groczy-substitutes](projects/groczy-substitutes/README.md) | `groczy-substitutes-sap` | Something similar for a product that is sold out |
 | [groczy-buy-again](projects/groczy-buy-again/README.md) | `groczy-buy-again-sap` | What a customer has bought before, to buy it again |
+| [groczy-pay](projects/groczy-pay/README.md) | `groczy-pay-sap` | Paytm and Google Pay (UPI) on the payment page, for India |
 
 Two more hold what others share, and nobody installs them directly: [easy-wallets](projects/easy-wallets/README.md) and [easy-logins](projects/easy-logins/README.md).
 

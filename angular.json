@@ -251,6 +251,25 @@
           }
         }
       }
+    },
+    "groczy-pay": {
+      "projectType": "library",
+      "root": "projects/groczy-pay",
+      "sourceRoot": "projects/groczy-pay/src",
+      "prefix": "groczy-pay",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-pay/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }
