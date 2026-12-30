@@ -35,7 +35,7 @@ import { ShoppingAssistantService } from './shopping-assistant.service';
       padding: 0;
       font-size: 2.5rem;
       color: #fff;
-      background: linear-gradient(135deg, var(--cx-color-primary, #0070f2), #6b2fd6);
+      background: linear-gradient(135deg, var(--cx-color-primary, #0070f2), var(--shopping-assistant-second-color, #6b2fd6));
       border: 0;
       border-radius: 50%;
       box-shadow: 0 0.35rem 1.25rem rgb(60 40 160 / 45%);

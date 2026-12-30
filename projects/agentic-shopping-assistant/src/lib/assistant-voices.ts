@@ -6,11 +6,11 @@ const FEMALE = new RegExp(
   '\\b(' +
     [
       'Female|Samantha|Ava|Allison|Zoe|Joelle|Noelle|Nicky|Susan|Kate|Serena|Stephanie|Martha|Karen|Catherine|Moira|Tessa', // Apple, English
-      'Anna|Petra|Helena|Audrey|Aurelie|Aurélie|Marie|Amelie|Amélie|Kyoko|Tingting|Ting-Ting|Lili|Lilian|Meijia', // Apple, others
+      'Anna|Petra|Helena|Audrey|Aurelie|Aurélie|Marie|Amelie|Amélie|Kyoko|Tingting|Ting-Ting|Lili|Lilian|Meijia|Lekha', // Apple, others
       'Aria|Jenny|Emma|Michelle|Sonia|Libby|Natasha|Neerja|Zira|Hazel', // Microsoft, English
-      'Katja|Amala|Seraphina|Hedda|Denise|Eloise|Vivienne|Hortense|Julie|Sylvie|Nanami|Haruka|Ayumi|Xiaoxiao|Xiaoyi|Huihui|Yaoyao|HsiaoChen', // Microsoft, others
+      'Katja|Amala|Seraphina|Hedda|Denise|Eloise|Vivienne|Hortense|Julie|Sylvie|Nanami|Haruka|Ayumi|Xiaoxiao|Xiaoyi|Huihui|Yaoyao|HsiaoChen|Swara|Kalpana', // Microsoft, others
     ].join('|') +
-    ')\\b|^Google (US English|Deutsch|français|日本語|普通话|國語)',
+    ')\\b|^Google (US English|Deutsch|français|日本語|普通话|國語|हिन्दी)',
   'i',
 );
 /** Fun voices and old synthetic ones, which nobody wants to listen to in a shop. */

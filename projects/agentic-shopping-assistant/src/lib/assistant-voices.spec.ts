@@ -32,6 +32,12 @@ describe('pickVoice', () => {
     );
   });
 
+  it('has a female voice for Hindi', () => {
+    const hindi = [voice('Google Hindi Male', 'hi-IN'), voice('Lekha', 'hi-IN')];
+    expect(name([...mac, ...hindi], 'hi-IN')).toBe('Lekha');
+    expect(name([...hindi, voice('Google हिन्दी', 'hi-IN')], 'hi-IN')).toBe('Google हिन्दी');
+  });
+
   it('leaves the choice to the browser if no voice fits', () => {
     expect(name(mac, 'ja-JP')).toBeUndefined();
     expect(name([voice('Fred', 'en-US')], 'en-US')).toBeUndefined();

@@ -8,7 +8,7 @@ import { ActionResult, AssistantAction, AssistantProduct, ChatEntry, Place } fro
 
 const STORE = 'shopping-assistant';
 /** The region of a language where the shop says nothing else. */
-const REGIONS: Record<string, string> = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN' };
+const REGIONS: Record<string, string> = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN', hi: 'hi-IN' };
 const OWNED = `${STORE}-of-customer`;
 
 type Question = { message: string } | { results: (ActionResult & { id: string })[] };

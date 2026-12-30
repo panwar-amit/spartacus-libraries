@@ -4,7 +4,7 @@ A shopping assistant for SAP Commerce composable storefront (Spartacus). Custome
 
 - An icon on every page. The chat is loaded only when a customer opens it.
 - Asks and answers by voice, with the most natural female voice the browser has for the language and region of the page.
-- English and German texts. It answers in the customer's language.
+- English, German and Hindi texts. It answers in the customer's language.
 - No key, no model and no server address in the storefront.
 
 ```
@@ -52,7 +52,7 @@ provideConfig(<ShoppingAssistantConfig>{
 
 - **Name:** set it when you install the easy extension in SAP Commerce. The library shows the name that SAP Commerce gives.
 - **Texts:** they are normal Spartacus translations in the chunk `shoppingAssistant`. Give other texts or languages with `I18nConfig`. `assistantTranslations` has the originals.
-- **Colours:** the chat uses the theme of the storefront, for example `--cx-color-primary`.
+- **Colours:** the chat uses the theme of the storefront, for example `--cx-color-primary`. The button and the header run from it into `--shopping-assistant-second-color`, which is violet if you say nothing.
 - **Addresses:** the OCC endpoints are `shoppingAssistant`, `shoppingAssistantMessages`, `assistantOrders` and `assistantOrder`. Change them with `OccConfig` if you must.
 
 ## Voice
