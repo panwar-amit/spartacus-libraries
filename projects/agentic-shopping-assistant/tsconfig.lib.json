@@ -1,8 +1,8 @@
 {
-  "extends": "./tsconfig.json",
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
     "rootDir": "src",
-    "outDir": "out",
+    "outDir": "../../out/agentic-shopping-assistant",
     "declaration": true,
     "types": []
   },

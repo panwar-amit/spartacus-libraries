@@ -1,91 +1,29 @@
-# Agentic shopping assistant for SAP Commerce
+# Spartacus libraries
 
-A shopping assistant for SAP Commerce composable storefront (Spartacus). Customers write or speak to it. It finds and compares products, fills the cart, uses a voucher code, opens pages and looks up orders. **It never orders or pays**: the customer does that in the shop's normal checkout.
+Libraries for SAP Commerce composable storefront (Spartacus). Each one is a package of its own on npm, with its own version.
 
-- An icon on every page. The chat is loaded only when a customer opens it.
-- Asks and answers by voice, with the most natural female voice the browser has for the language and region of the page.
-- English and German texts. It answers in the customer's language.
-- No key, no model and no server address in the storefront.
+| Library | Name on npm | What a shop gets |
+|---|---|---|
+| [agentic-shopping-assistant](projects/agentic-shopping-assistant/README.md) | `agentic-shopping-assistant-sap` | A shopping assistant that finds products, fills the cart and leads to the checkout, by text or voice |
 
-```
-this library  ->  SAP Commerce (OCC, easy extension)  ->  agentic commerce server  ->  language model
-```
+All are for composable storefront 221121.21 and Angular 21.
 
-## What you need
+## Work on them
 
-| | |
+| You want to | Read |
 |---|---|
-| Storefront | Composable storefront 221121.21, Angular 21 |
-| SAP Commerce | The easy extension [agenticshoppingassistant](https://github.com/panwar-amit/intelligent-easy-extensions/tree/main/agenticshoppingassistant). **Without it the storefront shows no assistant** |
-| Agentic commerce server | Runs the assistant. Only SAP Commerce talks to it |
-
-## Install
-
-```bash
-npm install agentic-shopping-assistant-sap
-```
-
-Import the module after `SpartacusModule`. That is all:
-
-```ts
-import { ShoppingAssistantModule } from 'agentic-shopping-assistant-sap';
-
-@NgModule({
-  imports: [/* ... */ SpartacusModule, ShoppingAssistantModule],
-})
-export class AppModule {}
-```
-
-When a page opens, the library asks SAP Commerce for the assistant of the base site. The icon appears only if there is one.
-
-## Settings
-
-All are optional.
-
-```ts
-import { ShoppingAssistantConfig } from 'agentic-shopping-assistant-sap';
-
-provideConfig(<ShoppingAssistantConfig>{
-  shoppingAssistant: { locales: { 'apparel-uk-spa': { en: 'en-GB' } } }, // the region of the voice. Without it, English is American
-});
-```
-
-- **Name:** set it when you install the easy extension in SAP Commerce. The library shows the name that SAP Commerce gives.
-- **Texts:** they are normal Spartacus translations in the chunk `shoppingAssistant`. Give other texts or languages with `I18nConfig`. `assistantTranslations` has the originals.
-- **Colours:** the chat uses the theme of the storefront, for example `--cx-color-primary`.
-- **Addresses:** the OCC endpoints are `shoppingAssistant`, `shoppingAssistantMessages`, `assistantOrders` and `assistantOrder`. Change them with `OccConfig` if you must.
-
-## Voice
-
-The microphone and reading aloud use what the browser has, and appear only there. **Some browsers send the voice, and the text to read, to their maker**. The chat says so. The microphone needs HTTPS or `localhost`. If your storefront sends a `Permissions-Policy`, it must allow `microphone=(self)`.
-
-## Privacy
-
-- The assistant gets what the customer writes, the product or search on the page, and what the storefront did for it, for example the contents of the cart or an order the customer asks about. It does not get the customer's token or cookies.
-- The chat is kept in the browser tab, and deleted when the customer signs out.
-- Name the provider of the language model in your privacy notice.
-
-## Work on it
+| Set up your computer, test, build, try a library in a storefront | [Develop](docs/develop.md) |
+| Create one more library | [A new library](docs/new-library.md) |
+| Put a library on npm, or a new version of it | [Publish](docs/publishing.md) |
 
 ```bash
 npm install
-npm test        # needs Chrome
-npm run build   # the package, in dist/
+npm test                 # all libraries, needs Chrome
+npm run build            # all libraries, into dist/
+npm run new -- my-library
 ```
 
-To try it in a storefront before it is published, make a package file and install that. A linked folder does not work, because Angular would be loaded twice.
-
-```bash
-npm pack ./dist
-cd /path/to/storefront && npm install /path/to/agentic-shopping-assistant-sap-1.0.0.tgz
-```
-
-To publish, set `version` in `package.json`, then:
-
-```bash
-npm test && npm run build
-npm publish ./dist
-```
+To work on one library only, add its name: `npm test -- agentic-shopping-assistant`.
 
 ## Licence
 

@@ -5,10 +5,10 @@
     "analytics": false
   },
   "projects": {
-    "shopping-assistant": {
+    "agentic-shopping-assistant": {
       "projectType": "library",
-      "root": "",
-      "sourceRoot": "src",
+      "root": "projects/agentic-shopping-assistant",
+      "sourceRoot": "projects/agentic-shopping-assistant/src",
       "prefix": "shopping-assistant",
       "architect": {
         "test": {
@@ -18,7 +18,7 @@
               "zone.js",
               "zone.js/testing"
             ],
-            "tsConfig": "tsconfig.spec.json",
+            "tsConfig": "projects/agentic-shopping-assistant/tsconfig.spec.json",
             "browsers": "ChromeHeadless"
           }
         }
