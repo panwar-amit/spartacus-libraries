@@ -64,7 +64,7 @@ Give it a version such as `1.1.0-beta.1`. The release then publishes it with the
 
 | You see | Reason |
 |---|---|
-| "The secret SAP_NPMRC is missing" | See [above](#once-give-github-the-access). Pull requests need it too |
+| "The secret SAP_NPMRC is missing" | See [above](#once-give-github-the-access). Pull requests need it too. Those from a fork never get it, so GitHub cannot build them: try them on your computer |
 | 401 or 403 from SAP's registry | The access in `SAP_NPMRC` has ended. Store the new `.npmrc` |
 | "need auth", 401 or 404 while publishing | `NPM_TOKEN` is missing or has ended, or the library has no trusted publisher |
 | "Nothing was published" | npm has all versions already. Set a new one |
