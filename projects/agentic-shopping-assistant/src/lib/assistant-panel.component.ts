@@ -18,6 +18,7 @@ import { AssistantIconComponent } from './assistant-icon.component';
 import { AssistantProductComponent } from './assistant-product.component';
 import { AssistantTextComponent } from './assistant-text.component';
 import { AssistantVoiceService } from './assistant-voice.service';
+import { localeOf } from './assistant-voices';
 import { ShoppingAssistantService } from './shopping-assistant.service';
 
 /** The open chat. Loaded when the customer opens it for the first time. */
@@ -87,7 +88,7 @@ export class AssistantPanelComponent {
       this.voice.finish();
     } else {
       this.voice.listen(
-        this.assistant.locale(),
+        this.assistant.locales()[0],
         (words) => this.draft.set(words),
         (words) => this.send(words),
       );
@@ -98,7 +99,8 @@ export class AssistantPanelComponent {
     const all = this.assistant.entries();
     const answer = all.slice(all.map((e) => e.kind).lastIndexOf('customer') + 1);
     if (this.voice.reads()) {
-      this.voice.read(answer.map((e) => (e.kind === 'assistant' ? e.text : '')).join('\n'), this.assistant.locale());
+      const text = answer.map((e) => (e.kind === 'assistant' ? e.text : '')).join('\n');
+      this.voice.read(text, localeOf(text, this.assistant.locales()));
     }
   }
 

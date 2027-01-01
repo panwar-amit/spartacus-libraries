@@ -20,6 +20,9 @@ for (const library of asked) {
 async function buildOne(library) {
   const [source, out, dist] = [`projects/${library}`, `out/${library}`, `dist/${library}`];
   const { private: _, scripts, devDependencies, ...published } = readJson(`${source}/package.json`);
+  if (!existsSync(`${source}/src`)) {
+    return copyStyles(source, dist, published);
+  }
   const file = published.name.replace('@', '').replace('/', '-');
   for (const folder of [out, dist]) {
     rmSync(folder, { recursive: true, force: true });
@@ -59,8 +62,21 @@ async function buildOne(library) {
       '.': { types: './types/index.d.ts', default: `./fesm2022/${file}.mjs` },
     },
   };
-  writeFileSync(`${dist}/package.json`, JSON.stringify(complete, null, 2) + '\n');
+  finish(source, dist, complete);
+}
+
+/** A theme has no code, only the style sheets that "files" in its package.json names. There is nothing to compile. */
+function copyStyles(source, dist, published) {
+  rmSync(dist, { recursive: true, force: true });
+  for (const file of published.files) {
+    cpSync(`${source}/${file}`, `${dist}/${file}`);
+  }
+  finish(source, dist, { ...published, publishConfig: { access: 'public', registry: 'https://registry.npmjs.org/' } });
+}
+
+function finish(source, dist, content) {
+  writeFileSync(`${dist}/package.json`, JSON.stringify(content, null, 2) + '\n');
   copyFileSync(`${source}/README.md`, `${dist}/README.md`);
   copyFileSync(existsSync(`${source}/LICENSE`) ? `${source}/LICENSE` : 'LICENSE', `${dist}/LICENSE`);
-  console.log(`Built ${published.name} ${published.version} into ${dist}`);
+  console.log(`Built ${content.name} ${content.version} into ${dist}`);
 }

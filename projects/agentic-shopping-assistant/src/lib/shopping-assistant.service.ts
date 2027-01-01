@@ -8,7 +8,7 @@ import { ActionResult, AssistantAction, AssistantProduct, ChatEntry, Place } fro
 
 const STORE = 'shopping-assistant';
 /** The region of a language where the shop says nothing else. */
-const REGIONS: Record<string, string> = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN' };
+const REGIONS: Record<string, string> = { en: 'en-US', de: 'de-DE', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN', hi: 'hi-IN' };
 const OWNED = `${STORE}-of-customer`;
 
 type Question = { message: string } | { results: (ActionResult & { id: string })[] };
@@ -35,8 +35,8 @@ export class ShoppingAssistantService {
   readonly doing = signal('');
   /** Set if the last question got no answer. An empty text means that nobody knows why. */
   readonly problem = signal<string | undefined>(undefined);
-  /** Language and region of the page, for listening and reading aloud. */
-  readonly locale = signal('en-US');
+  /** Languages with their region. The first one is that of the page: the microphone listens in it. Answers can be in all of them. */
+  readonly locales = signal(['en-US']);
   readonly place = signal<Place>({ signedIn: false });
   readonly canRetry = computed(() => this.problem() !== undefined && !!this.unanswered);
 
@@ -52,9 +52,11 @@ export class ShoppingAssistantService {
       .getActive()
       .pipe(distinctUntilChanged())
       .subscribe((site) => void this.enter(site));
-    combineLatest([this.sites.getActive(), this.languages.getActive()]).subscribe(([site, language]) =>
-      this.locale.set(this.config.shoppingAssistant?.locales?.[site]?.[language] ?? REGIONS[language] ?? language.replace('_', '-')),
-    );
+    combineLatest([this.sites.getActive(), this.languages.getActive()]).subscribe(([site, language]) => {
+      const { locales, answers } = this.config.shoppingAssistant ?? {};
+      const all = [language, ...(answers?.[site] ?? [])].map((l) => locales?.[site]?.[l] ?? REGIONS[l] ?? l.replace('_', '-'));
+      this.locales.set([...new Set(all)]);
+    });
     this.routing.getRouterState().subscribe((r) =>
       this.place.update((p) => ({ ...p, sku: r.state?.params?.['productCode'], query: r.state?.params?.['query'] })),
     );

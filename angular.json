@@ -137,6 +137,139 @@
           }
         }
       }
+    },
+    "groczy-banners": {
+      "projectType": "library",
+      "root": "projects/groczy-banners",
+      "sourceRoot": "projects/groczy-banners/src",
+      "prefix": "groczy-banners",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-banners/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-gst": {
+      "projectType": "library",
+      "root": "projects/groczy-gst",
+      "sourceRoot": "projects/groczy-gst/src",
+      "prefix": "groczy-gst",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-gst/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-details": {
+      "projectType": "library",
+      "root": "projects/groczy-details",
+      "sourceRoot": "projects/groczy-details/src",
+      "prefix": "groczy-details",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-details/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-slots": {
+      "projectType": "library",
+      "root": "projects/groczy-slots",
+      "sourceRoot": "projects/groczy-slots/src",
+      "prefix": "groczy-slots",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-slots/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-substitutes": {
+      "projectType": "library",
+      "root": "projects/groczy-substitutes",
+      "sourceRoot": "projects/groczy-substitutes/src",
+      "prefix": "groczy-substitutes",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-substitutes/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-buy-again": {
+      "projectType": "library",
+      "root": "projects/groczy-buy-again",
+      "sourceRoot": "projects/groczy-buy-again/src",
+      "prefix": "groczy-buy-again",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-buy-again/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
+    },
+    "groczy-pay": {
+      "projectType": "library",
+      "root": "projects/groczy-pay",
+      "sourceRoot": "projects/groczy-pay/src",
+      "prefix": "groczy-pay",
+      "architect": {
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "projects/groczy-pay/tsconfig.spec.json",
+            "browsers": "ChromeHeadless"
+          }
+        }
+      }
     }
   }
 }

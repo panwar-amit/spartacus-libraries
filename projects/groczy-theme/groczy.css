@@ -1,0 +1,117 @@
+/* Groczy: the colours of its logo on top of the styles of Spartacus. Load it after them.
+   Text on these colours has a contrast of at least 4.5:1. The orange of the logo, #ff6500, is too light for text: decoration only. */
+
+:root:root {
+  --groczy-brown: #47201a;
+  --shopping-assistant-second-color: #47201a;
+  --groczy-cream: #fff8ec;
+  --groczy-orange: #ff6500;
+  --groczy-olive: #666619;
+  --groczy-line: #ead9c4;
+
+  --cx-color-primary: #a63f00;
+  --cx-color-primary-accent: #7f3000;
+  --cx-color-secondary: #6b5a4e;
+  --cx-color-text: #2f1712;
+  --cx-color-dark: #47201a;
+  --cx-color-background: #fff8ec;
+  --cx-color-background-dark: #47201a;
+  --cx-color-medium: #ead9c4;
+  --cx-color-light: #fbf3e6;
+  --cx-color-visual-focus: #a63f00;
+}
+
+/* Header */
+cx-storefront header { background-color: var(--groczy-cream); }
+cx-storefront header .SiteLogo img { height: 76px; width: auto; max-width: none; }
+cx-storefront header .SiteContext,
+cx-storefront header .SiteLinks { font-size: 0.875rem; }
+cx-storefront header cx-searchbox label.searchbox,
+cx-storefront header cx-searchbox .search-container { border-radius: 24px; }
+cx-storefront header cx-mini-cart a,
+cx-storefront header cx-mini-cart .cart { border-radius: 24px; }
+cx-storefront header cx-mini-cart a { flex-direction: row; align-items: center; justify-content: center; }
+
+@media (min-width: 992px) {
+  /* The bar grows with its words, so its colour cannot be a stripe of fixed height behind it */
+  cx-storefront header { background-image: none; }
+  cx-storefront header .NavigationBar { background-color: var(--groczy-brown); border-image: conic-gradient(var(--groczy-brown) 0 0) fill 0 / 0 / 0 100vw; }
+  /* "My account" stands on the light header, not in the dark bar */
+  cx-storefront header cx-login cx-navigation-ui.flyout { padding: 0; background-color: transparent; }
+  cx-storefront header cx-login cx-navigation-ui.flyout button:hover { outline-color: currentColor; color: inherit; }
+  cx-storefront header cx-category-navigation cx-navigation-ui { background-color: transparent; padding-block: 0; }
+  cx-storefront header cx-category-navigation cx-navigation-ui nav { width: 100%; }
+  cx-storefront header cx-category-navigation cx-navigation-ui nav > ul { min-height: 52px; flex-wrap: nowrap; align-items: center; justify-content: space-between; }
+  cx-storefront header cx-category-navigation cx-navigation-ui nav > ul > li { padding-inline: 6px; text-align: center; }
+  cx-storefront header cx-category-navigation cx-generic-link a,
+  cx-storefront header cx-category-navigation button { margin-block: 4px; font-size: 0.8125rem; line-height: 1.3; letter-spacing: 0; text-transform: none; }
+}
+
+/* Start page. The sizes fit the pictures of groczycontent and groczypromotions. */
+cx-page-layout.LandingPage2Template { row-gap: 24px; }
+cx-page-layout.LandingPage2Template > .Section1,
+cx-page-layout.LandingPage2Template > .Section2A,
+cx-page-layout.LandingPage2Template > .Section2B,
+cx-page-layout.LandingPage2Template > .Section2C { display: grid; gap: 16px; box-sizing: border-box; flex: 1 1 100%; max-width: 1140px; margin-inline: auto; padding-inline: 16px; }
+cx-page-layout.LandingPage2Template > .Section1 { margin-block-start: 16px; }
+cx-page-layout.LandingPage2Template > .Section2A,
+cx-page-layout.LandingPage2Template > .Section2B { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+cx-page-layout.LandingPage2Template > .Section2C { grid-template-columns: minmax(0, 1fr); }
+cx-page-layout.LandingPage2Template .Section1 .words { max-width: 88%; color: var(--groczy-brown); font-size: clamp(1.5rem, 4vw, 2.75rem); }
+cx-page-layout.LandingPage2Template .Section2A .words,
+cx-page-layout.LandingPage2Template .Section2B .words { position: static; display: block; max-width: none; padding: 8px 4px; text-align: center; }
+cx-page-layout.LandingPage2Template .Section2C .words { color: var(--groczy-brown); font-size: 1.25rem; }
+
+@media (min-width: 481px) {
+  cx-page-layout.LandingPage2Template .Section1 .words { max-width: 40%; }
+}
+@media (min-width: 768px) {
+  cx-page-layout.LandingPage2Template > .Section2A,
+  cx-page-layout.LandingPage2Template > .Section2B { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Side by side. Together they are as wide as the banner, with the usual gap in the middle. */
+  cx-page-layout.LandingPage2Template > .Section2A,
+  cx-page-layout.LandingPage2Template > .Section2B { flex: 1 1 50%; max-width: 570px; }
+  cx-page-layout.LandingPage2Template > .Section2A { margin-inline-end: 0; padding-inline-end: 8px; }
+  cx-page-layout.LandingPage2Template > .Section2B { margin-inline-start: 0; padding-inline-start: 8px; }
+  cx-page-layout.LandingPage2Template > .Section2C { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Room for the pictures while they load, so that the page does not jump. Each screen has a picture of its own shape. */
+cx-page-layout.LandingPage2Template .Section1 img { aspect-ratio: auto 1 / 1; }
+cx-page-layout.LandingPage2Template .Section2A img,
+cx-page-layout.LandingPage2Template .Section2B img { aspect-ratio: auto 20 / 13; }
+cx-page-layout.LandingPage2Template .Section2C img { aspect-ratio: auto 2 / 1; }
+@media (min-width: 481px) {
+  cx-page-layout.LandingPage2Template .Section1 img { aspect-ratio: auto 11 / 5; }
+  cx-page-layout.LandingPage2Template .Section2C img { aspect-ratio: auto 77 / 60; }
+}
+@media (min-width: 771px) {
+  cx-page-layout.LandingPage2Template .Section1 img { aspect-ratio: auto 57 / 20; }
+  cx-page-layout.LandingPage2Template .Section2C img { aspect-ratio: auto 19 / 12; }
+}
+@media (min-width: 961px) {
+  cx-page-layout.LandingPage2Template .Section1 img { aspect-ratio: auto 70 / 23; }
+  cx-page-layout.LandingPage2Template .Section2C img { aspect-ratio: auto 23 / 12; }
+}
+
+/* The second row of products has light text for a dark ground in Spartacus. Here the ground is white. */
+cx-page-layout.LandingPage2Template > .Section4 { --cx-color: var(--cx-color-text); }
+cx-page-layout.LandingPage2Template > .Section4 > * { border: 0; }
+
+/* Products */
+cx-product-grid-item { border-radius: 16px; }
+cx-storefront .btn { border-radius: 24px; }
+
+/* The statement of groczy-gst, as wide as the summary above it */
+@media (min-width: 992px) {
+  cx-page-slot groczy-gst-cart > groczy-gst,
+  cx-page-slot groczy-gst-summary > groczy-gst { padding-inline-start: 40px; }
+}
+
+/* Buttons that do not work yet. Spartacus has a pale blue for them. */
+cx-storefront .btn:disabled,
+cx-storefront .btn.disabled { border-color: var(--groczy-line); background-color: var(--groczy-line); color: #5f4a3c; opacity: 1; }
+
+/* Titles as they are written: Spartacus makes "5 kg" to "5 Kg" */
+cx-storefront cx-breadcrumb h1,
+cx-storefront cx-breadcrumb nav ol li a { text-transform: none; }

@@ -12,6 +12,7 @@
     "new": "node tools/new.mjs",
     "build": "node tools/build.mjs",
     "test": "node tools/test.mjs",
+    "test:tools": "node --test tools/publish.test.mjs",
     "pack": "node tools/build.mjs --pack"
   },
   "devDependencies": {

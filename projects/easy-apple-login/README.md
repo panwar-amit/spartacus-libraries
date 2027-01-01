@@ -5,7 +5,7 @@ Puts the button of Apple below the login form of SAP Commerce composable storefr
 - New customers get an account, with name and e-mail address from Apple.
 - Customers who have an account already enter its password once. Then the two are connected.
 - The button is Apple's own, drawn by Apple's script. The page loads it only where the login form is.
-- English and German texts.
+- English, German and Hindi texts.
 
 ## What you need
 

@@ -1,6 +1,6 @@
 .panel {
   --surface: var(--cx-color-inverse, #fff);
-  --accent: linear-gradient(135deg, var(--cx-color-primary, #0070f2), #6b2fd6);
+  --accent: linear-gradient(135deg, var(--cx-color-primary, #0070f2), var(--shopping-assistant-second-color, #6b2fd6));
   --on-accent: #fff;
   position: fixed;
   z-index: 990; /* under the consent banner (1000) and dialogs (1050) */
