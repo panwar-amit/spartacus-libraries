@@ -10,11 +10,11 @@ Shows customers the GST in their prices, in English and Hindi: for each rate the
 ## Install
 
 ```bash
-npm install groczy-gst-sap
+npm install @amitpanwar/groczy-gst-sap
 ```
 
 ```ts
-import { GstModule } from 'groczy-gst-sap';
+import { GstModule } from '@amitpanwar/groczy-gst-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, GstModule],

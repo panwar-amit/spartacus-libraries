@@ -15,11 +15,11 @@ If nobody has entered the allergens of a food, it says so. It never shows "none"
 ## Install
 
 ```bash
-npm install groczy-details-sap
+npm install @amitpanwar/groczy-details-sap
 ```
 
 ```ts
-import { DetailsModule } from 'groczy-details-sap';
+import { DetailsModule } from '@amitpanwar/groczy-details-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, DetailsModule],

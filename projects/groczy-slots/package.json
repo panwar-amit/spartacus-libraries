@@ -1,5 +1,5 @@
 {
-  "name": "groczy-slots-sap",
+  "name": "@amitpanwar/groczy-slots-sap",
   "version": "1.0.0",
   "description": "The customer picks a day and a time window for the delivery, in SAP Commerce composable storefront (Spartacus).",
   "keywords": [

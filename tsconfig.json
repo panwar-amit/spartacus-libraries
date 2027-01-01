@@ -19,10 +19,10 @@
       "DOM.AsyncIterable"
     ],
     "paths": {
-      "easy-wallets-sap": [
+      "@amitpanwar/easy-wallets-sap": [
         "./dist/easy-wallets"
       ],
-      "easy-logins-sap": [
+      "@amitpanwar/easy-logins-sap": [
         "./dist/easy-logins"
       ]
     }

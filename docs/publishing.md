@@ -6,8 +6,8 @@ GitHub publishes the libraries when you create a release: it tests and builds al
 
 ## Once: give GitHub the access
 
-1. Create an account at [npmjs.com](https://www.npmjs.com/signup) and turn on two-factor authentication. For a name with a scope, such as `@my-scope/store-banner`, the scope must be your user name or an [organization](https://www.npmjs.com/org/create) of yours.
-2. At npmjs.com, create a [granular access token](https://docs.npmjs.com/creating-and-viewing-access-tokens): all packages, **read and write (publish and stage)**, **bypass two-factor authentication**, and a near end date. GitHub cannot type your second factor.
+1. Create an account at [npmjs.com](https://www.npmjs.com/signup) and turn on two-factor authentication. The libraries here have names with the scope `@amitpanwar`, an [organization](https://docs.npmjs.com/creating-an-organization) on npm. Your account must be a member that may publish there. For a scope of your own, change the names.
+2. At npmjs.com, create a [granular access token](https://docs.npmjs.com/creating-and-viewing-access-tokens): all packages, or the scope `@amitpanwar`; **read and write (publish and stage)**, **bypass two-factor authentication**, and a near end date. GitHub cannot type your second factor.
 3. Store it in this repository. The command asks for the token:
 
 ```bash

@@ -4,19 +4,19 @@ Libraries for SAP Commerce composable storefront (Spartacus). Each one is a pack
 
 | Library | Name on npm | What a shop gets |
 |---|---|---|
-| [agentic-shopping-assistant](projects/agentic-shopping-assistant/README.md) | `agentic-shopping-assistant-sap` | A shopping assistant that finds products, fills the cart and leads to the checkout, by text or voice |
-| [easy-google-pay](projects/easy-google-pay/README.md) | `easy-google-pay-sap` | Google Pay on the payment page, and "Buy with Google Pay" |
-| [easy-apple-pay](projects/easy-apple-pay/README.md) | `easy-apple-pay-sap` | Apple Pay on the payment page, and "Buy with Apple Pay" |
-| [easy-google-login](projects/easy-google-login/README.md) | `easy-google-login-sap` | Sign in with Google |
-| [easy-apple-login](projects/easy-apple-login/README.md) | `easy-apple-login-sap` | Sign in with Apple |
-| [groczy-theme](projects/groczy-theme/README.md) | `groczy-theme-sap` | The look of the grocery store Groczy |
-| [groczy-banners](projects/groczy-banners/README.md) | `groczy-banners-sap` | Tiles and promotion banners with a real headline, for each screen |
-| [groczy-gst](projects/groczy-gst/README.md) | `groczy-gst-sap` | The Indian GST in cart, checkout and order |
-| [groczy-details](projects/groczy-details/README.md) | `groczy-details-sap` | Price per kilo, vegetarian mark, allergens and shelf life |
-| [groczy-slots](projects/groczy-slots/README.md) | `groczy-slots-sap` | Choosing a day and a time window for the delivery |
-| [groczy-substitutes](projects/groczy-substitutes/README.md) | `groczy-substitutes-sap` | Something similar for a product that is sold out |
-| [groczy-buy-again](projects/groczy-buy-again/README.md) | `groczy-buy-again-sap` | What a customer has bought before, to buy it again |
-| [groczy-pay](projects/groczy-pay/README.md) | `groczy-pay-sap` | Paytm and Google Pay (UPI) on the payment page, for India |
+| [agentic-shopping-assistant](projects/agentic-shopping-assistant/README.md) | `@amitpanwar/agentic-shopping-assistant-sap` | A shopping assistant that finds products, fills the cart and leads to the checkout, by text or voice |
+| [easy-google-pay](projects/easy-google-pay/README.md) | `@amitpanwar/easy-google-pay-sap` | Google Pay on the payment page, and "Buy with Google Pay" |
+| [easy-apple-pay](projects/easy-apple-pay/README.md) | `@amitpanwar/easy-apple-pay-sap` | Apple Pay on the payment page, and "Buy with Apple Pay" |
+| [easy-google-login](projects/easy-google-login/README.md) | `@amitpanwar/easy-google-login-sap` | Sign in with Google |
+| [easy-apple-login](projects/easy-apple-login/README.md) | `@amitpanwar/easy-apple-login-sap` | Sign in with Apple |
+| [groczy-theme](projects/groczy-theme/README.md) | `@amitpanwar/groczy-theme-sap` | The look of the grocery store Groczy |
+| [groczy-banners](projects/groczy-banners/README.md) | `@amitpanwar/groczy-banners-sap` | Tiles and promotion banners with a real headline, for each screen |
+| [groczy-gst](projects/groczy-gst/README.md) | `@amitpanwar/groczy-gst-sap` | The Indian GST in cart, checkout and order |
+| [groczy-details](projects/groczy-details/README.md) | `@amitpanwar/groczy-details-sap` | Price per kilo, vegetarian mark, allergens and shelf life |
+| [groczy-slots](projects/groczy-slots/README.md) | `@amitpanwar/groczy-slots-sap` | Choosing a day and a time window for the delivery |
+| [groczy-substitutes](projects/groczy-substitutes/README.md) | `@amitpanwar/groczy-substitutes-sap` | Something similar for a product that is sold out |
+| [groczy-buy-again](projects/groczy-buy-again/README.md) | `@amitpanwar/groczy-buy-again-sap` | What a customer has bought before, to buy it again |
+| [groczy-pay](projects/groczy-pay/README.md) | `@amitpanwar/groczy-pay-sap` | Paytm and Google Pay (UPI) on the payment page, for India |
 
 Two more hold what others share, and nobody installs them directly: [easy-wallets](projects/easy-wallets/README.md) and [easy-logins](projects/easy-logins/README.md).
 

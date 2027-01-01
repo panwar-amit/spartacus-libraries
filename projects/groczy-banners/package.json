@@ -1,5 +1,5 @@
 {
-  "name": "groczy-banners-sap",
+  "name": "@amitpanwar/groczy-banners-sap",
   "version": "1.0.0",
   "description": "Shows the responsive banners of SAP Commerce composable storefront (Spartacus) with their headline on top of the picture.",
   "keywords": [

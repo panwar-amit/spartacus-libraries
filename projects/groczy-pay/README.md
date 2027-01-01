@@ -9,11 +9,11 @@ It needs the easy extension [groczypay](https://github.com/panwar-amit/easy-groc
 Composable storefront 221121.21, Angular 21.
 
 ```bash
-npm install groczy-pay-sap
+npm install @amitpanwar/groczy-pay-sap
 ```
 
 ```ts
-import { PayModule } from 'groczy-pay-sap';
+import { PayModule } from '@amitpanwar/groczy-pay-sap';
 
 @NgModule({ imports: [/* ... */ SpartacusModule, PayModule] })
 export class AppModule {}

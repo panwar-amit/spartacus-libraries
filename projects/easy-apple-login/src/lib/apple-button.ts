@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { WindowRef } from '@spartacus/core';
-import { LoginButton, LoginDrawing, ScriptLoader } from 'easy-logins-sap';
+import { LoginButton, LoginDrawing, ScriptLoader } from '@amitpanwar/easy-logins-sap';
 
 /** The part of Apple's script that is used here. */
 interface Apple {

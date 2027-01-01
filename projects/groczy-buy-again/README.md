@@ -18,11 +18,11 @@ Guests see nothing of it. A product that is sold out is shown as such.
 ## Install
 
 ```bash
-npm install groczy-buy-again-sap
+npm install @amitpanwar/groczy-buy-again-sap
 ```
 
 ```ts
-import { BuyAgainModule } from 'groczy-buy-again-sap';
+import { BuyAgainModule } from '@amitpanwar/groczy-buy-again-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, BuyAgainModule],

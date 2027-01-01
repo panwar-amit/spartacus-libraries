@@ -17,11 +17,11 @@ For products that are in stock, the library asks nothing.
 ## Install
 
 ```bash
-npm install groczy-substitutes-sap
+npm install @amitpanwar/groczy-substitutes-sap
 ```
 
 ```ts
-import { SubstitutesModule } from 'groczy-substitutes-sap';
+import { SubstitutesModule } from '@amitpanwar/groczy-substitutes-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, SubstitutesModule],

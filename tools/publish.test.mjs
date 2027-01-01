@@ -14,10 +14,10 @@ let server, registry, known, order, broken;
 before(async () => {
   cpSync('tools', join(folder, 'tools'), { recursive: true });
   // "a-user" comes first in the alphabet, and needs "b-base" on npm before it.
-  library('a-user', '1.1.0-beta.1', { 'b-base-sap': '^1.0.0' });
+  library('a-user', '1.1.0-beta.1', { '@shop/b-base-sap': '^1.0.0' });
   library('b-base', '1.0.0', {});
   server = createServer(async (request, response) => {
-    const name = request.url.slice(1);
+    const name = decodeURIComponent(request.url.slice(1));
     let body = '';
     for await (const part of request) body += part;
     if (request.method === 'PUT') {
@@ -41,7 +41,7 @@ after(() => {
 test('publishes what others need first, and a beta not as latest', async () => {
   const { code, output } = await publish();
   assert.equal(code, 0, output);
-  assert.deepEqual(order, ['b-base-sap latest', 'a-user-sap beta']);
+  assert.deepEqual(order, ['@shop/b-base-sap latest', '@shop/a-user-sap beta']);
 });
 
 test('leaves out what npm has already', async () => {
@@ -55,10 +55,10 @@ test('leaves out what npm has already', async () => {
 });
 
 test('warns about a changed library that kept its version', async () => {
-  known['b-base-sap'] = { versions: { '1.0.0': { dist: { integrity: 'sha512-other' } } } };
+  known['@shop/b-base-sap'] = { versions: { '1.0.0': { dist: { integrity: 'sha512-other' } } } };
   const { output } = await publish();
-  assert.match(output, /::warning::b-base-sap differs from 1\.0\.0/);
-  assert.deepEqual(order, ['a-user-sap beta']);
+  assert.match(output, /::warning::@shop\/b-base-sap differs from 1\.0\.0/);
+  assert.deepEqual(order, ['@shop/a-user-sap beta']);
 });
 
 test('publishes nothing if npm gives no clear answer', async () => {
@@ -72,7 +72,7 @@ function library(name, version, dependencies) {
   const source = join(folder, 'projects', name);
   mkdirSync(source, { recursive: true });
   mkdirSync(join(folder, 'dist'), { recursive: true });
-  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: `${name}-sap`, version, dependencies }));
+  writeFileSync(join(source, 'package.json'), JSON.stringify({ name: `@shop/${name}-sap`, version, dependencies }));
   execFileSync('npm', ['pack', `./projects/${name}`, '--pack-destination', 'dist'], { cwd: folder, env, stdio: 'ignore' });
 }
 

@@ -1,5 +1,5 @@
 {
-  "name": "groczy-substitutes-sap",
+  "name": "@amitpanwar/groczy-substitutes-sap",
   "version": "1.0.0",
   "description": "Something similar for a product that is sold out, on its page and in the cart, in SAP Commerce composable storefront (Spartacus).",
   "keywords": [

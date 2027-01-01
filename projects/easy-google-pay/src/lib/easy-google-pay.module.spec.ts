@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { WALLETS } from 'easy-wallets-sap';
+import { WALLETS } from '@amitpanwar/easy-wallets-sap';
 import { EasyGooglePayModule } from './easy-google-pay.module';
 
 describe('EasyGooglePayModule', () => {

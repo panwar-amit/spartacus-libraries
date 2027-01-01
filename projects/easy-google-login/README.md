@@ -19,13 +19,13 @@ It works on `http://localhost:4200` too, if that address is registered at Google
 ## Install
 
 ```bash
-npm install easy-google-login-sap
+npm install @amitpanwar/easy-google-login-sap
 ```
 
 Import the module after `SpartacusModule`. That is all:
 
 ```ts
-import { EasyGoogleLoginModule } from 'easy-google-login-sap';
+import { EasyGoogleLoginModule } from '@amitpanwar/easy-google-login-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, EasyGoogleLoginModule],
@@ -33,7 +33,7 @@ import { EasyGoogleLoginModule } from 'easy-google-login-sap';
 export class AppModule {}
 ```
 
-[easy-apple-login-sap](https://www.npmjs.com/package/easy-apple-login-sap) can be used next to it.
+[@amitpanwar/easy-apple-login-sap](https://www.npmjs.com/package/@amitpanwar/easy-apple-login-sap) can be used next to it.
 
 If your storefront has a Content-Security-Policy, allow Google: `https://accounts.google.com/gsi/` in `script-src`, `frame-src`, `connect-src` and `style-src`. The login opens a window, so a `Cross-Origin-Opener-Policy` must be `same-origin-allow-popups`.
 

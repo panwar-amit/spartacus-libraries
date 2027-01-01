@@ -1,5 +1,5 @@
 {
-  "name": "groczy-gst-sap",
+  "name": "@amitpanwar/groczy-gst-sap",
   "version": "1.0.0",
   "description": "Shows how the Indian GST of a cart or an order is made up, in SAP Commerce composable storefront (Spartacus).",
   "keywords": [

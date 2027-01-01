@@ -1,5 +1,5 @@
 {
-  "name": "easy-google-pay-sap",
+  "name": "@amitpanwar/easy-google-pay-sap",
   "version": "1.0.0",
   "description": "Google Pay for SAP Commerce composable storefront (Spartacus): on the payment page, and as \"Buy with Google Pay\".",
   "keywords": [
@@ -27,7 +27,7 @@
     "@angular/core": "^21.2.0"
   },
   "dependencies": {
-    "easy-wallets-sap": "^1.0.0",
+    "@amitpanwar/easy-wallets-sap": "^1.0.0",
     "tslib": "^2.8.1"
   }
 }

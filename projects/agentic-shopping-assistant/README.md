@@ -22,13 +22,13 @@ this library  ->  SAP Commerce (OCC, easy extension)  ->  agentic commerce serve
 ## Install
 
 ```bash
-npm install agentic-shopping-assistant-sap
+npm install @amitpanwar/agentic-shopping-assistant-sap
 ```
 
 Import the module after `SpartacusModule`. That is all:
 
 ```ts
-import { ShoppingAssistantModule } from 'agentic-shopping-assistant-sap';
+import { ShoppingAssistantModule } from '@amitpanwar/agentic-shopping-assistant-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, ShoppingAssistantModule],
@@ -43,7 +43,7 @@ When a page opens, the library asks SAP Commerce for the assistant of the base s
 All are optional.
 
 ```ts
-import { ShoppingAssistantConfig } from 'agentic-shopping-assistant-sap';
+import { ShoppingAssistantConfig } from '@amitpanwar/agentic-shopping-assistant-sap';
 
 provideConfig(<ShoppingAssistantConfig>{
   shoppingAssistant: {

@@ -1,7 +1,7 @@
 {
-  "name": "easy-wallets-sap",
+  "name": "@amitpanwar/easy-wallets-sap",
   "version": "1.0.0",
-  "description": "What Google Pay and Apple Pay have in common in SAP Commerce composable storefront (Spartacus). Install easy-google-pay-sap or easy-apple-pay-sap.",
+  "description": "What Google Pay and Apple Pay have in common in SAP Commerce composable storefront (Spartacus). Install @amitpanwar/easy-google-pay-sap or @amitpanwar/easy-apple-pay-sap.",
   "keywords": [
     "sap-commerce",
     "composable-storefront",

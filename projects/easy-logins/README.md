@@ -1,6 +1,6 @@
-# easy-logins-sap
+# @amitpanwar/easy-logins-sap
 
-What the logins with Google and Apple have in common in SAP Commerce composable storefront (Spartacus). **Do not install it by itself**: it comes with [easy-google-login-sap](https://www.npmjs.com/package/easy-google-login-sap) and [easy-apple-login-sap](https://www.npmjs.com/package/easy-apple-login-sap).
+What the logins with Google and Apple have in common in SAP Commerce composable storefront (Spartacus). **Do not install it by itself**: it comes with [@amitpanwar/easy-google-login-sap](https://www.npmjs.com/package/@amitpanwar/easy-google-login-sap) and [@amitpanwar/easy-apple-login-sap](https://www.npmjs.com/package/@amitpanwar/easy-apple-login-sap).
 
 ## Work on it
 

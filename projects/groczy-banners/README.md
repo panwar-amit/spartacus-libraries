@@ -12,11 +12,11 @@ Tiles and promotion banners with a headline that is text, not part of the pictur
 ## Install
 
 ```bash
-npm install groczy-banners-sap
+npm install @amitpanwar/groczy-banners-sap
 ```
 
 ```ts
-import { GroczyBannersModule } from 'groczy-banners-sap';
+import { GroczyBannersModule } from '@amitpanwar/groczy-banners-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, GroczyBannersModule],

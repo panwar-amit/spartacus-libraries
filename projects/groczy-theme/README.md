@@ -10,13 +10,13 @@ The look of Groczy, an Indian grocery store: its colours, a start page with tile
 ## Install
 
 ```bash
-npm install groczy-theme-sap
+npm install @amitpanwar/groczy-theme-sap
 ```
 
 In `angular.json`, as the **last** entry of `styles`:
 
 ```json
-"node_modules/groczy-theme-sap/groczy.css"
+"node_modules/@amitpanwar/groczy-theme-sap/groczy.css"
 ```
 
 ## Your own colours

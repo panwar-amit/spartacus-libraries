@@ -44,7 +44,7 @@ Read the [rules for the code](develop.md#rules-for-the-code) first.
 
 Put the shared part into a library of its own, as `easy-wallets` is for `easy-google-pay` and `easy-apple-pay`:
 
-1. In the `package.json` of the library that uses it, add the npm name of the shared one to `dependencies`, for example `"easy-wallets-sap": "^1.0.0"`.
+1. In the `package.json` of the library that uses it, add the npm name of the shared one to `dependencies`, for example `"@amitpanwar/easy-wallets-sap": "^1.0.0"`.
 2. In `tsconfig.json` of the repository, add the npm name to `paths`, with its folder in `dist/`.
 3. Import it by its npm name, never by a path into its folder.
 
