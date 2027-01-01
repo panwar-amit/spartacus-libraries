@@ -1,5 +1,5 @@
 {
-  "name": "groczy-details-sap",
+  "name": "@amitpanwar/groczy-details-sap",
   "version": "1.0.0",
   "description": "Price per kilo, vegetarian mark, allergens and shelf life of groceries, in SAP Commerce composable storefront (Spartacus).",
   "keywords": [

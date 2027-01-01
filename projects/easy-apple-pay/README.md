@@ -20,13 +20,13 @@ Apple Pay does not work on `localhost`: it needs a public address.
 ## Install
 
 ```bash
-npm install easy-apple-pay-sap
+npm install @amitpanwar/easy-apple-pay-sap
 ```
 
 Import the module after `SpartacusModule`. That is all:
 
 ```ts
-import { EasyApplePayModule } from 'easy-apple-pay-sap';
+import { EasyApplePayModule } from '@amitpanwar/easy-apple-pay-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, EasyApplePayModule],
@@ -34,7 +34,7 @@ import { EasyApplePayModule } from 'easy-apple-pay-sap';
 export class AppModule {}
 ```
 
-[easy-google-pay-sap](https://www.npmjs.com/package/easy-google-pay-sap) can be used next to it.
+[@amitpanwar/easy-google-pay-sap](https://www.npmjs.com/package/@amitpanwar/easy-google-pay-sap) can be used next to it.
 
 If your storefront has a Content-Security-Policy, allow Stripe: `script-src https://js.stripe.com`, `frame-src https://js.stripe.com https://hooks.stripe.com`, `connect-src https://api.stripe.com`.
 

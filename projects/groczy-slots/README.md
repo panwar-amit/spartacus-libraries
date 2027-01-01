@@ -18,11 +18,11 @@ A kind of delivery without windows works as before.
 ## Install
 
 ```bash
-npm install groczy-slots-sap
+npm install @amitpanwar/groczy-slots-sap
 ```
 
 ```ts
-import { SlotsModule } from 'groczy-slots-sap';
+import { SlotsModule } from '@amitpanwar/groczy-slots-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, SlotsModule],

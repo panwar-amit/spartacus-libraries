@@ -1,5 +1,5 @@
 {
-  "name": "agentic-shopping-assistant-sap",
+  "name": "@amitpanwar/agentic-shopping-assistant-sap",
   "version": "1.0.0",
   "description": "A shopping assistant for SAP Commerce composable storefront (Spartacus): it finds products, fills the cart and leads to the checkout, by text or voice.",
   "keywords": [

@@ -1,6 +1,6 @@
-# easy-wallets-sap
+# @amitpanwar/easy-wallets-sap
 
-What Google Pay and Apple Pay have in common in SAP Commerce composable storefront (Spartacus). **Do not install it by itself**: it comes with [easy-google-pay-sap](https://www.npmjs.com/package/easy-google-pay-sap) and [easy-apple-pay-sap](https://www.npmjs.com/package/easy-apple-pay-sap).
+What Google Pay and Apple Pay have in common in SAP Commerce composable storefront (Spartacus). **Do not install it by itself**: it comes with [@amitpanwar/easy-google-pay-sap](https://www.npmjs.com/package/@amitpanwar/easy-google-pay-sap) and [@amitpanwar/easy-apple-pay-sap](https://www.npmjs.com/package/@amitpanwar/easy-apple-pay-sap).
 
 ## Work on it
 

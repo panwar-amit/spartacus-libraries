@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { WindowRef } from '@spartacus/core';
-import { LOGIN_WAYS, ScriptLoader } from 'easy-logins-sap';
+import { LOGIN_WAYS, ScriptLoader } from '@amitpanwar/easy-logins-sap';
 import { EasyGoogleLoginModule } from './easy-google-login.module';
 import { GoogleButton } from './google-button';
 

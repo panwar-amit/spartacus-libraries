@@ -1,7 +1,7 @@
 {
-  "name": "easy-logins-sap",
+  "name": "@amitpanwar/easy-logins-sap",
   "version": "1.0.0",
-  "description": "What the logins with Google and Apple have in common in SAP Commerce composable storefront (Spartacus). Install easy-google-login-sap or easy-apple-login-sap.",
+  "description": "What the logins with Google and Apple have in common in SAP Commerce composable storefront (Spartacus). Install @amitpanwar/easy-google-login-sap or @amitpanwar/easy-apple-login-sap.",
   "keywords": [
     "sap-commerce",
     "composable-storefront",

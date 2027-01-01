@@ -19,13 +19,13 @@ Puts the button of Apple below the login form of SAP Commerce composable storefr
 ## Install
 
 ```bash
-npm install easy-apple-login-sap
+npm install @amitpanwar/easy-apple-login-sap
 ```
 
 Import the module after `SpartacusModule`. That is all:
 
 ```ts
-import { EasyAppleLoginModule } from 'easy-apple-login-sap';
+import { EasyAppleLoginModule } from '@amitpanwar/easy-apple-login-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, EasyAppleLoginModule],
@@ -33,7 +33,7 @@ import { EasyAppleLoginModule } from 'easy-apple-login-sap';
 export class AppModule {}
 ```
 
-[easy-google-login-sap](https://www.npmjs.com/package/easy-google-login-sap) can be used next to it.
+[@amitpanwar/easy-google-login-sap](https://www.npmjs.com/package/@amitpanwar/easy-google-login-sap) can be used next to it.
 
 If your storefront has a Content-Security-Policy, allow Apple: `https://appleid.cdn-apple.com` in `script-src`, and `https://appleid.apple.com` in `connect-src`. The login opens a window, so a `Cross-Origin-Opener-Policy` must be `same-origin-allow-popups`.
 

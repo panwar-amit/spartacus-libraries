@@ -1,5 +1,5 @@
 {
-  "name": "groczy-pay-sap",
+  "name": "@amitpanwar/groczy-pay-sap",
   "version": "1.0.0",
   "description": "Paytm and Google Pay (UPI) on the payment page of SAP Commerce composable storefront (Spartacus).",
   "keywords": [

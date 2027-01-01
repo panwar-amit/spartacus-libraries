@@ -1,5 +1,5 @@
 {
-  "name": "groczy-buy-again-sap",
+  "name": "@amitpanwar/groczy-buy-again-sap",
   "version": "1.0.0",
   "description": "What a customer has bought before, to buy it again, in SAP Commerce composable storefront (Spartacus).",
   "keywords": [

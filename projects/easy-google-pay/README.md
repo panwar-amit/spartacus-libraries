@@ -20,13 +20,13 @@ Google Pay needs a browser with a Google account that has a card.
 ## Install
 
 ```bash
-npm install easy-google-pay-sap
+npm install @amitpanwar/easy-google-pay-sap
 ```
 
 Import the module after `SpartacusModule`. That is all:
 
 ```ts
-import { EasyGooglePayModule } from 'easy-google-pay-sap';
+import { EasyGooglePayModule } from '@amitpanwar/easy-google-pay-sap';
 
 @NgModule({
   imports: [/* ... */ SpartacusModule, EasyGooglePayModule],
@@ -34,7 +34,7 @@ import { EasyGooglePayModule } from 'easy-google-pay-sap';
 export class AppModule {}
 ```
 
-[easy-apple-pay-sap](https://www.npmjs.com/package/easy-apple-pay-sap) can be used next to it.
+[@amitpanwar/easy-apple-pay-sap](https://www.npmjs.com/package/@amitpanwar/easy-apple-pay-sap) can be used next to it.
 
 If your storefront has a Content-Security-Policy, allow Stripe: `script-src https://js.stripe.com`, `frame-src https://js.stripe.com https://hooks.stripe.com`, `connect-src https://api.stripe.com`.
 

@@ -1,5 +1,5 @@
 {
-  "name": "easy-apple-login-sap",
+  "name": "@amitpanwar/easy-apple-login-sap",
   "version": "1.0.0",
   "description": "Sign in with Apple for SAP Commerce composable storefront (Spartacus).",
   "keywords": [
@@ -27,7 +27,7 @@
     "@angular/core": "^21.2.0"
   },
   "dependencies": {
-    "easy-logins-sap": "^1.0.0",
+    "@amitpanwar/easy-logins-sap": "^1.0.0",
     "tslib": "^2.8.1"
   }
 }
