@@ -30,7 +30,7 @@ All are for composable storefront 221121.21 and Angular 21.
 |---|---|
 | Set up your computer, test, build, try a library in a storefront | [Develop](docs/develop.md) |
 | Create one more library | [A new library](docs/new-library.md) |
-| Put a library on npm, or a new version of it | [Publish](docs/publishing.md) |
+| Put a library on npm, or a new version of it, with a release | [Publish](docs/publishing.md) |
 
 ```bash
 npm install

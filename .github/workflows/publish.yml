@@ -1,0 +1,74 @@
+# Publishes the libraries on npm when a release is created on GitHub. See docs/publishing.md.
+# A pull request only builds and tests them.
+name: Publish
+
+on:
+  release:
+    types: [published]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install, with the access to SAP's npm registry
+        env:
+          SAP_NPMRC: ${{ secrets.SAP_NPMRC }}
+        run: |
+          if [ -z "$SAP_NPMRC" ]; then
+            echo "::error::The secret SAP_NPMRC is missing. See docs/publishing.md"
+            exit 1
+          fi
+          printf '%s\n' "$SAP_NPMRC" > .npmrc
+          npm install --ignore-scripts --no-audit --no-fund
+          rm .npmrc
+      - run: npm test
+      - run: npm run test:tools
+      - run: npm run pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: dist/*.tgz
+          if-no-files-found: error
+
+  # A job of its own, so that nothing that was installed above ever sees the access to npm.
+  publish:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # for npm's trusted publishing, which needs no token
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # its npm knows trusted publishing
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: dist
+      - name: Publish what npm does not have yet
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            echo '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > .npmrc
+          fi
+          node tools/publish.mjs
